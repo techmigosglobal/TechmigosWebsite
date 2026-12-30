@@ -1,61 +1,50 @@
-
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Form = { x: number; y: number; path: string };
-const stageDuration = 5600;
-const motionPreference = 'techmigos-reduced-home-motion';
+const stageDuration = 7500;
 
 export function mountSignalGarden(home: HTMLElement) {
   const listeners = new AbortController();
   const { signal } = listeners;
-  const hero = home.querySelector<HTMLElement>('[data-signal-hero]')!;
   const intro = home.querySelector<HTMLElement>('[data-signal-intro]')!;
   const headlines = [...intro.querySelectorAll<HTMLElement>('[data-signal-headline]')];
   const stage = home.querySelector<HTMLElement>('[data-signal-stage]')!;
-  const flora = stage.querySelector('svg')!;
-  const drift = stage.querySelector('[data-signal-drift]')!;
-  const atmosphere = hero.querySelector<HTMLElement>('[data-signal-atmosphere]')!;
-  const orbit = home.querySelector<HTMLElement>('[data-signal-orbit]')!;
+  const showcaseTabs = [...stage.querySelectorAll<HTMLButtonElement>('[data-signal-showcase-tab]')];
+  const showcasePanels = [...stage.querySelectorAll<HTMLElement>('[data-signal-showcase-panel]')];
   const choices = home.querySelector<HTMLElement>('[data-signal-choices]')!;
+  const pillThumb = choices.querySelector<HTMLElement>('[data-signal-pill-thumb]');
   const carousel = choices.parentElement!;
   const panelRegion = home.querySelector<HTMLElement>('[data-signal-panels]')!;
-  const preference = home.querySelector<HTMLButtonElement>('[data-signal-motion]')!;
   const buttons = [...home.querySelectorAll<HTMLButtonElement>('[data-signal-choice]')];
   const panels = [...home.querySelectorAll<HTMLElement>('[data-signal-panel]')];
-  const branches = [...stage.querySelectorAll<SVGGElement>('.signal-branch')].map((branch) => ({
-    path: branch.querySelector('path')!,
-    tip: branch.querySelector('circle')!,
-    forms: JSON.parse(branch.getAttribute('data-signal-forms')!) as Form[],
-  }));
+  const timelineSteps = [...home.querySelectorAll<HTMLButtonElement>('[data-signal-tstep]')];
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const desktop = matchMedia('(min-width: 901px)');
-  const paths = branches.map(({ path }) => path);
-  const tips = branches.map(({ tip }) => tip);
   let selected = 0;
-  let motionReduced = false;
-  try { motionReduced = localStorage.getItem(motionPreference) === 'true'; } catch { /* Storage is optional. */ }
   let stageSelected = false;
   let stageVisible = true;
-  let orbitVisible = true;
   let carouselHovered = false;
   let timer: number | undefined;
   let userInteractedTimeout: number | undefined;
   let introductionPlayed = false;
   let context: gsap.Context | undefined;
-  let ambient: gsap.core.Timeline | undefined;
-  let orbitMotion: gsap.core.Timeline | undefined;
-  let morph: gsap.core.Timeline | undefined;
   let panelTween: gsap.core.Tween | undefined;
   let headlineMotion: gsap.core.Timeline | undefined;
-  let detailTween: gsap.core.Tween | undefined;
-  const pointerMotion = new Map<HTMLElement, { x: ReturnType<typeof gsap.quickTo>; y: ReturnType<typeof gsap.quickTo> }>();
 
-  const motionEnabled = () => !reduced.matches && !motionReduced;
+  const motionEnabled = () => !reduced.matches;
+
+  function syncShowcase(index: number) {
+    showcaseTabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === index)));
+    showcasePanels.forEach((panel, i) => { panel.hidden = i !== index; });
+  }
+
+  function syncPill(index: number) {
+    if (pillThumb) pillThumb.style.transform = `translateX(${index * 100}%)`;
+    syncShowcase(index);
+  }
 
   function renderHeadline(index: number, animate: boolean) {
     headlineMotion?.revert();
@@ -63,32 +52,11 @@ export function mountSignalGarden(home: HTMLElement) {
     headlines.forEach((headline, i) => headline.toggleAttribute('data-active', i === index));
     if (!animate) return;
 
-    const headline = headlines[index];
-    const typed = headline.querySelector<HTMLElement>('[data-signal-type]')!;
+    const masks = headlines[index].querySelectorAll<HTMLElement>('[data-signal-mask]');
     headlineMotion = gsap.timeline()
-      .fromTo(headline, { opacity: .18, x: desktop.matches ? -18 : 0 }, {
-        opacity: 1, x: 0, duration: .42, ease: 'power3.out', clearProps: 'opacity,transform',
-      }, 0)
-      .fromTo(typed, { clipPath: 'inset(0 100% 0 0)' }, {
-        clipPath: 'inset(0 0% 0 0)', duration: .66, ease: `steps(${typed.textContent?.length ?? 16})`, clearProps: 'clipPath',
-      }, .11);
-  }
-
-  function renderForm(index: number, animate: boolean) {
-    morph?.kill();
-    morph = animate ? gsap.timeline({ defaults: { duration: .75, ease: 'power3.inOut' } }) : undefined;
-    branches.forEach(({ path, tip, forms }, branchIndex) => {
-      const form = forms[index];
-      if (morph) {
-        const offset = (branchIndex % 12) * .012;
-        morph.to(path, { attr: { d: form.path } }, offset);
-        morph.to(tip, { attr: { cx: form.x, cy: form.y } }, offset);
-      } else {
-        path.setAttribute('d', form.path);
-        tip.setAttribute('cx', String(form.x));
-        tip.setAttribute('cy', String(form.y));
-      }
-    });
+      .fromTo(masks, { yPercent: 112, opacity: 0 }, {
+        yPercent: 0, opacity: 1, duration: 0.62, stagger: 0.09, ease: 'power3.out', clearProps: 'opacity,transform',
+      });
   }
 
   function select(index: number) {
@@ -96,12 +64,12 @@ export function mountSignalGarden(home: HTMLElement) {
     selected = index;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     panels.forEach((panel, i) => { panel.hidden = i !== index; });
+    syncPill(index);
     panelTween?.kill();
     renderHeadline(index, motionEnabled());
-    renderForm(index, motionEnabled());
     if (motionEnabled()) {
-      panelTween = gsap.fromTo(panels[index], { opacity: .45, y: 5 }, {
-        opacity: 1, y: 0, duration: .24, ease: 'power3.out', clearProps: 'opacity,transform',
+      panelTween = gsap.fromTo(panels[index], { opacity: 0.4, y: 6 }, {
+        opacity: 1, y: 0, duration: 0.28, ease: 'power3.out', clearProps: 'opacity,transform',
       });
     }
   }
@@ -109,8 +77,6 @@ export function mountSignalGarden(home: HTMLElement) {
   function syncPlayback() {
     window.clearTimeout(timer);
     const canPlay = motionEnabled() && !document.hidden;
-    ambient?.paused(!canPlay || !stageVisible);
-    orbitMotion?.paused(!canPlay || !orbitVisible);
     const canAdvance = canPlay && stageVisible && !stageSelected && !carouselHovered && !carousel.contains(document.activeElement);
     panelRegion.setAttribute('aria-live', canAdvance ? 'off' : 'polite');
     if (canAdvance) {
@@ -122,20 +88,11 @@ export function mountSignalGarden(home: HTMLElement) {
   }
 
   function configureMotion() {
-    morph?.kill();
     panelTween?.kill();
-    detailTween?.revert();
-    panels.forEach((panel) => { panel.style.removeProperty('opacity'); panel.style.removeProperty('transform'); });
     context?.revert();
     context = undefined;
-    ambient = undefined;
-    orbitMotion = undefined;
-    pointerMotion.clear();
     renderHeadline(selected, false);
-    renderForm(selected, false);
-    preference.hidden = false;
-    preference.setAttribute('aria-pressed', String(motionReduced));
-    home.toggleAttribute('data-motion-reduced', !motionEnabled());
+    syncPill(selected);
     if (!motionEnabled()) {
       syncPlayback();
       return;
@@ -143,117 +100,83 @@ export function mountSignalGarden(home: HTMLElement) {
 
     context = gsap.context(() => {
       if (!introductionPlayed && window.scrollY < 100) {
-        gsap.timeline({ defaults: { ease: 'power3.out' } })
-          .from(intro, { x: desktop.matches ? -64 : 0, opacity: .35, duration: .88, clearProps: 'opacity,transform' }, .05)
-          .from(stage, { x: desktop.matches ? 74 : 0, opacity: .24, duration: .98, clearProps: 'opacity,transform' }, .03)
-          .fromTo(headlines[0].querySelector('[data-signal-type]'), { clipPath: 'inset(0 100% 0 0)' }, {
-            clipPath: 'inset(0 0% 0 0)', duration: .66, ease: 'steps(18)', clearProps: 'clipPath',
-          }, .26)
-          .fromTo(paths, { strokeDasharray: '1', strokeDashoffset: 1 }, {
-            strokeDashoffset: 0, duration: .92, stagger: .012, clearProps: 'strokeDasharray,strokeDashoffset',
-          }, .25)
-          .from(tips, { opacity: 0, duration: .4, stagger: .01, clearProps: 'opacity' }, .65)
-          .from('.signal-core', { opacity: 0, duration: .45, clearProps: 'opacity' }, .52);
+        renderHeadline(0, true);
+        gsap.from(stage, { y: 20, opacity: 0.3, duration: 0.72, ease: 'power3.out', clearProps: 'opacity,transform' });
       }
       introductionPlayed = true;
 
-      gsap.set(drift, { svgOrigin: '500 194' });
-      ambient = gsap.timeline({ repeat: -1, yoyo: true, paused: true, defaults: { duration: 5.5, ease: 'sine.inOut' } })
-        .fromTo(drift, { rotation: -5, scale: .96 }, { rotation: 5, scale: 1.04 }, 0)
-        .fromTo('.signal-halo-blue', { xPercent: 4, yPercent: 1 }, { xPercent: 32, yPercent: 20 }, 0)
-        .fromTo('.signal-halo-rose', { xPercent: -3, yPercent: 1 }, { xPercent: -28, yPercent: -18 }, 0)
-        .fromTo('.signal-field', { x: 10, y: 12 }, { x: -28, y: -20 }, 0)
-        .fromTo('.signal-motes', { x: -8, y: 5, opacity: .22 }, { x: 12, y: -8, opacity: .48 }, 0);
-
-      // Continuous organic wave on the branch tips
-      gsap.to(tips, {
-        scale: 1.35,
-        transformOrigin: 'center center',
-        duration: 1.8,
-        stagger: {
-          each: 0.04,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut'
-        }
-      });
-
-      // Ambient pulsing on core logo
-      gsap.to('.signal-core', {
-        scale: 1.05,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        transformOrigin: '500px 194px'
-      });
-
       home.querySelectorAll<HTMLElement>('[data-signal-reveal]').forEach((item) => {
         gsap.from(item, {
-          y: 25, opacity: .4, duration: .85, ease: 'power3.out', clearProps: 'opacity,transform',
+          y: 18, opacity: 0.35, duration: 0.68, ease: 'power3.out', clearProps: 'opacity,transform',
           scrollTrigger: { trigger: item, start: 'top 90%', once: true },
         });
       });
 
-      for (const [selector, offset] of [['[data-signal-service]', 20], ['[data-signal-card]', 28], ['[data-signal-step]', 14]] as const) {
+      for (const selector of ['[data-signal-service]', '[data-signal-card]', '[data-signal-tstep]']) {
         const items = home.querySelectorAll(selector);
         if (!items.length) continue;
         gsap.from(items, {
-          x: desktop.matches ? offset : 0, opacity: .66, duration: .66, stagger: .09,
+          y: 16, opacity: 0.55, duration: 0.55, stagger: 0.07,
           ease: 'power3.out', clearProps: 'opacity,transform',
           scrollTrigger: { trigger: items[0], start: 'top 92%', once: true },
-        });
-      }
-
-      // Continuous harmonic breathing for contact rings
-      gsap.to('.signal-contact-rings i', {
-        scale: 1.04,
-        opacity: 0.85,
-        duration: 2.8,
-        stagger: 0.9,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-      });
-
-      gsap.set('[data-signal-rings], [data-signal-satellites]', { svgOrigin: '260 260' });
-      orbitMotion = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: 'none' } })
-        .to('[data-signal-rings]', { rotation: 360, duration: 16 }, 0)
-        .to('[data-signal-satellites]', { rotation: -360, duration: 10 }, 0);
-
-      // Satellites radiant pulse
-      gsap.to('[data-signal-satellites] circle', {
-        scale: 1.35,
-        transformOrigin: 'center center',
-        duration: 1.5,
-        stagger: 0.4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-      });
-
-      const setPointerMotion = (surface: HTMLElement, target: Element) => pointerMotion.set(surface, {
-        x: gsap.quickTo(target, 'x', { duration: .55, ease: 'power3.out' }),
-        y: gsap.quickTo(target, 'y', { duration: .55, ease: 'power3.out' }),
-      });
-      setPointerMotion(orbit, orbit.querySelector('[data-signal-orbit-layer]')!);
-
-      if (pointer.matches) {
-        setPointerMotion(stage, flora);
-        setPointerMotion(hero, atmosphere);
-        const contact = home.querySelector<HTMLElement>('.signal-contact')!;
-        setPointerMotion(contact, contact.querySelector('.signal-contact-rings')!);
-        home.querySelectorAll('[data-signal-project] img').forEach((image) => {
-          gsap.fromTo(image, { yPercent: -2, scale: 1.055 }, {
-            yPercent: 2, scale: 1.055, ease: 'none',
-            scrollTrigger: { trigger: image.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 },
-          });
         });
       }
     }, home);
     syncPlayback();
   }
 
+  // Interactive vertical timeline steps
+  timelineSteps.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      timelineSteps.forEach((other) => other.toggleAttribute('data-active', other === btn));
+    }, { signal });
+  });
+
+  // Cursor Spotlight Glow
+  home.querySelectorAll<HTMLElement>('[data-signal-spotlight]').forEach((el) => {
+    el.addEventListener('pointermove', (event) => {
+      if (!pointer.matches || !motionEnabled()) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${event.clientX - r.left}px`);
+      el.style.setProperty('--my', `${event.clientY - r.top}px`);
+    }, { signal });
+  });
+
+  // Subtle 3D Tilt on Featured Work & Project Cards (never crops images)
+  home.querySelectorAll<HTMLElement>('[data-signal-tilt]').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      if (!pointer.matches || !motionEnabled() || event.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const rx = ((event.clientY - r.top) / r.height - 0.5) * -5;
+      const ry = ((event.clientX - r.left) / r.width - 0.5) * 5;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    }, { signal });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; }, { signal });
+  });
+
+  // Magnetic CTA buttons
+  home.querySelectorAll<HTMLElement>('[data-signal-magnetic]').forEach((btn) => {
+    btn.addEventListener('pointermove', (event) => {
+      if (!pointer.matches || !motionEnabled() || event.pointerType !== 'mouse') return;
+      const r = btn.getBoundingClientRect();
+      btn.style.transform = `translate(${(event.clientX - r.left - r.width / 2) * 0.14}px, ${(event.clientY - r.top - r.height / 2) * 0.2}px)`;
+    }, { signal });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; }, { signal });
+  });
+
+  // Showcase tab switcher
+  showcaseTabs.forEach((tab, index) => tab.addEventListener('click', () => {
+    stageSelected = true;
+    window.clearTimeout(userInteractedTimeout);
+    userInteractedTimeout = window.setTimeout(() => {
+      stageSelected = false;
+      syncPlayback();
+    }, 10000);
+    syncPlayback();
+    syncShowcase(index);
+  }, { signal }));
+
+  // Hero phase pill switcher
   buttons.forEach((button, index) => button.addEventListener('click', () => {
     stageSelected = true;
     window.clearTimeout(userInteractedTimeout);
@@ -265,6 +188,7 @@ export function mountSignalGarden(home: HTMLElement) {
     select(index);
   }, { signal }));
   choices.hidden = false;
+
   carousel.addEventListener('focusin', syncPlayback, { signal });
   carousel.addEventListener('focusout', () => queueMicrotask(() => {
     if (!signal.aborted) syncPlayback();
@@ -278,79 +202,62 @@ export function mountSignalGarden(home: HTMLElement) {
     carouselHovered = false;
     syncPlayback();
   }, { signal });
-  preference.addEventListener('click', () => {
-    motionReduced = !motionReduced;
-    try { localStorage.setItem(motionPreference, String(motionReduced)); } catch { /* Storage is optional. */ }
-    configureMotion();
-  }, { signal });
 
-  const contact = home.querySelector<HTMLElement>('.signal-contact')!;
-  for (const surface of [hero, stage, orbit, contact]) {
-    surface.addEventListener('pointermove', (event) => {
-      const move = pointerMotion.get(surface);
-      if (!move || (event.pointerType !== 'mouse' && (surface !== orbit || !event.buttons))) return;
-      const bounds = surface.getBoundingClientRect();
-      const travel = surface === orbit ? 56 : 27;
-      move.x((event.clientX - bounds.left - bounds.width / 2) / bounds.width * travel);
-      move.y((event.clientY - bounds.top - bounds.height / 2) / bounds.height * travel * .72);
-    }, { signal });
-    const reset = () => {
-      pointerMotion.get(surface)?.x(0);
-      pointerMotion.get(surface)?.y(0);
-    };
-    surface.addEventListener('pointerleave', reset, { signal });
-    surface.addEventListener('pointercancel', reset, { signal });
-    surface.addEventListener('pointerup', (event) => { if (event.pointerType !== 'mouse') reset(); }, { signal });
-  }
-
-  function highlightOrbitStep(index: number) {
-    const ellipses = home.querySelectorAll<SVGEllipseElement>('[data-signal-rings] ellipse');
-    ellipses.forEach((el, i) => {
-      const isStep1 = index === 0 && i < 6;
-      const isStep2 = index === 1 && i >= 6 && i < 12;
-      const isStep3 = index === 2 && i >= 12;
-      const active = isStep1 || isStep2 || isStep3;
-      gsap.to(el, {
-        stroke: active ? (index === 0 ? '#6eaee9' : index === 1 ? '#ea9e68' : '#c7bcff') : '',
-        strokeWidth: active ? 2.2 : 1,
-        strokeOpacity: active ? 0.95 : 0.45,
-        duration: 0.4,
-        ease: 'power2.out'
-      });
-    });
-  }
-
-  const stepDetails = [...home.querySelectorAll<HTMLDetailsElement>('[data-signal-step] details')];
-  stepDetails.forEach((details, stepIndex) => {
-    details.addEventListener('toggle', () => {
-      if (!details.open) return;
-      stepDetails.forEach((other) => {
-        if (other !== details) other.open = false;
-      });
-      if (motionEnabled()) {
-        detailTween?.revert();
-        detailTween = gsap.from(details.querySelector('p'), {
-          opacity: .35, x: 8, duration: .32, ease: 'power3.out', clearProps: 'opacity,transform',
-        });
-        highlightOrbitStep(stepIndex);
+  // Quick consultation form wired to existing Firebase bridge
+  const form = home.querySelector<HTMLFormElement>('#home-contact-form');
+  const submitBtn = home.querySelector<HTMLButtonElement>('#home-contact-submit');
+  const statusEl = home.querySelector<HTMLElement>('#home-contact-status');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const formData = new FormData(form);
+    if (String(formData.get('company_website') || '').trim()) {
+      if (statusEl) { statusEl.removeAttribute('data-error'); statusEl.textContent = "Thanks! We'll be in touch within 24 hours."; }
+      form.reset();
+      return;
+    }
+    const firebase = (window as any).tmFirebase;
+    if (!firebase) {
+      if (statusEl) { statusEl.setAttribute('data-error', ''); statusEl.textContent = 'Form unavailable right now. Please email info@techmigos.com.'; }
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { error } = await firebase.from('contact_leads').insert([{
+        name: String(formData.get('name') || ''),
+        email: String(formData.get('email') || ''),
+        company: '',
+        service: String(formData.get('service') || ''),
+        budget: '',
+        message: String(formData.get('message') || ''),
+        source_path: '/',
+      }]);
+      if (error) throw new Error(error.message || 'Request failed.');
+      if (statusEl) { statusEl.removeAttribute('data-error'); statusEl.textContent = "Consultation requested! We'll reply within 24 hours."; }
+      form.reset();
+    } catch (err) {
+      if (statusEl) {
+        statusEl.setAttribute('data-error', '');
+        statusEl.textContent = err instanceof Error ? err.message : 'Something went wrong. Please email info@techmigos.com.';
       }
-    }, { signal });
-  });
-  highlightOrbitStep(0);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }, { signal });
 
   const visibility = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.target === stage) stageVisible = entry.isIntersecting;
-      else orbitVisible = entry.isIntersecting;
     }
     syncPlayback();
   });
   visibility.observe(stage);
-  visibility.observe(orbit);
   document.addEventListener('visibilitychange', syncPlayback, { signal });
   reduced.addEventListener('change', configureMotion, { signal });
   pointer.addEventListener('change', configureMotion, { signal });
-  desktop.addEventListener('change', configureMotion, { signal });
   configureMotion();
 
   return () => {
@@ -358,10 +265,8 @@ export function mountSignalGarden(home: HTMLElement) {
     window.clearTimeout(timer);
     window.clearTimeout(userInteractedTimeout);
     visibility.disconnect();
-    morph?.kill();
     panelTween?.kill();
     headlineMotion?.revert();
-    detailTween?.revert();
     context?.revert();
   };
 }

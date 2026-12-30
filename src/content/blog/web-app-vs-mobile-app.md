@@ -2,7 +2,7 @@
 title: "Web App vs Mobile App: What Should a Startup Build First?"
 seoTitle: "Web App vs Mobile App: What Should a Startup Build First?"
 seoDescription: "Compare web apps and mobile apps by audience, workflow, distribution, device capability and learning speed before choosing a first release."
-heroImage: "/images/portfolio/workora/screenshots/screen-02.webp"
+heroImage: "/images/blog/web-app-vs-mobile-app.webp"
 pubDate: 2026-11-08
 updatedDate: 2026-11-08
 author: "TechMigos team"

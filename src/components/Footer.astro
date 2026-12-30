@@ -33,7 +33,7 @@ const footerLinks = {
 
 const socialLinks = [
   {
-    name: 'LinkedIn', href: 'https://linkedin.com/company/techmigos',
+    name: 'LinkedIn', href: 'https://www.linkedin.com/company/tech-migos',
     icon: '<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>',
   },
   {
@@ -55,7 +55,7 @@ const socialLinks = [
 ];
 ---
 
-<footer class="relative overflow-hidden" style="background: linear-gradient(160deg, #0f0c29 0%, #1e1b4b 40%, #0c1a2e 100%)">
+<footer class="relative overflow-hidden" style="background: linear-gradient(160deg, #0b221c 0%, #0f2e26 55%, #0c2623 100%)">
   <!-- Decorative floating orbs -->
   <div class="absolute top-0 left-0 w-96 h-96 bg-primary-600 rounded-full blur-3xl opacity-5 -translate-x-1/2 -translate-y-1/2"></div>
   <div class="absolute bottom-0 right-0 w-80 h-80 bg-accent-500 rounded-full blur-3xl opacity-5 translate-x-1/2 translate-y-1/2"></div>
@@ -63,11 +63,11 @@ const socialLinks = [
 
   <!-- Newsletter strip -->
   <div class="relative z-10 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
       <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
         <div>
           <h3 class="text-2xl font-bold text-white mb-1">Stay in the loop</h3>
-          <p class="text-indigo-300 text-sm">Get the latest insights on tech, design, and AI delivered to your inbox.</p>
+          <p class="text-emerald-200/80 text-sm">Get the latest insights on tech, design, and AI delivered to your inbox.</p>
         </div>
         <form id="newsletter-form" class="flex gap-3 w-full lg:w-auto">
           <input
@@ -93,18 +93,18 @@ const socialLinks = [
             id="newsletter-submit"
             type="submit"
             class="px-5 py-3 rounded-xl font-semibold text-sm text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 shine-hover"
-            style="background: linear-gradient(135deg, #4F46E5, #06B6D4)"
+            style="background: linear-gradient(135deg, #059669, #14B8A6)"
           >
             Subscribe
           </button>
         </form>
-        <p id="newsletter-status" class="text-xs text-indigo-300 w-full lg:w-auto lg:text-right" role="status" aria-live="polite"></p>
+        <p id="newsletter-status" class="text-xs text-emerald-200/80 w-full lg:w-auto lg:text-right" role="status" aria-live="polite"></p>
       </div>
     </div>
   </div>
 
   <!-- Main Footer Grid -->
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-11">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 
       <!-- Brand Column -->
@@ -121,7 +121,7 @@ const socialLinks = [
           </div>
           <span class="text-xl font-black text-white">TechMigos</span>
         </a>
-        <p class="text-sm text-indigo-300 leading-relaxed">{footerLinks.brand.description}</p>
+        <p class="text-sm text-emerald-200/80 leading-relaxed">{footerLinks.brand.description}</p>
 
         <!-- Social links -->
         <div class="flex items-center gap-3 pt-2">
@@ -130,7 +130,7 @@ const socialLinks = [
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="footer-social w-9 h-9 rounded-lg flex items-center justify-center text-indigo-400 transition-[transform,background-color,color] duration-300 hover:text-white hover:scale-105"
+              class="footer-social w-9 h-9 rounded-lg flex items-center justify-center text-emerald-200/70 transition-[transform,background-color,color] duration-300 hover:text-white hover:scale-105"
               style="background: rgba(255,255,255,0.07)"
               aria-label={social.name}
             >
@@ -148,7 +148,7 @@ const socialLinks = [
             <li>
               <a
                 href={link.href}
-                class="text-sm text-indigo-300 hover:text-white transition-colors duration-200 flex items-center gap-1.5 group"
+                class="text-sm text-emerald-200/80 hover:text-white transition-colors duration-200 flex items-center gap-1.5 group"
               >
                 <span class="w-0 group-hover:w-3 h-0.5 bg-gradient-to-r from-primary-400 to-accent-400 rounded-full transition-[width] duration-300 overflow-hidden"></span>
                 {link.name}
@@ -166,7 +166,7 @@ const socialLinks = [
             <li>
               <a
                 href={link.href}
-                class="text-sm text-indigo-300 hover:text-white transition-colors duration-200 flex items-center gap-1.5 group"
+                class="text-sm text-emerald-200/80 hover:text-white transition-colors duration-200 flex items-center gap-1.5 group"
               >
                 <span class="w-0 group-hover:w-3 h-0.5 bg-gradient-to-r from-primary-400 to-accent-400 rounded-full transition-[width] duration-300 overflow-hidden"></span>
                 {link.name}
@@ -185,7 +185,7 @@ const socialLinks = [
             <li>
               <a
                 href={item.href}
-                class="flex items-center gap-3 text-sm text-indigo-300 hover:text-white transition-colors duration-200 group"
+                class="flex items-center gap-3 text-sm text-emerald-200/80 hover:text-white transition-colors duration-200 group"
               >
                 <span class="text-base flex-shrink-0">{item.emoji}</span>
                 <span class="group-hover:translate-x-0.5 transition-transform duration-200">{item.name}</span>
@@ -199,7 +199,7 @@ const socialLinks = [
         <a
           href="/contact"
           class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 shine-hover"
-          style="background: linear-gradient(135deg, #4F46E5, #06B6D4)"
+          style="background: linear-gradient(135deg, #059669, #14B8A6)"
         >
           Start a Project
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -214,10 +214,10 @@ const socialLinks = [
   <div class="relative z-10 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-sm text-indigo-400">
+        <p class="text-sm text-emerald-200/70">
           &copy; {currentYear} TechMigos. All rights reserved. Built in Hyderabad, Telangana, India.
         </p>
-        <div class="flex items-center gap-4 text-sm text-indigo-400">
+        <div class="flex items-center gap-4 text-sm text-emerald-200/70">
           <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
           <span class="text-white/20">|</span>
           <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>

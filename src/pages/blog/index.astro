@@ -9,13 +9,9 @@ allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const featuredPost = allPosts[0];
 const recentPosts = allPosts.slice(1);
-
-function entrySlug(entry: { id: string }) {
-  return entry.id;
-}
-
 const dynamicCategories = Array.from(new Set(allPosts.map((post) => post.data.category))).sort();
 const categories = ['All', ...dynamicCategories];
+const entrySlug = (entry: { id: string }) => entry.id;
 ---
 
 <BaseLayout
@@ -23,234 +19,358 @@ const categories = ['All', ...dynamicCategories];
   ogImage="/images/og/blog.png"
   description="Practical guidance for businesses planning websites, mobile apps and desktop software, from discovery through launch and support."
 >
-  <section class="pt-36 pb-16 relative overflow-hidden">
-    <div class="absolute inset-0 dot-pattern opacity-50"></div>
-    <div class="absolute -top-32 right-0 w-96 h-96 bg-primary-100 rounded-full blur-3xl opacity-50"></div>
-    <div class="container-custom relative z-10">
-      <div class="max-w-3xl">
-        <span class="section-eyebrow reveal">The TechMigos Blog</span>
-          <h1 class="reveal stagger-1 text-5xl sm:text-6xl font-extrabold text-gray-900 mb-4 leading-tight">
-          Practical guidance for<br /><span class="text-gradient">building useful products</span>
-        </h1>
-        <p class="reveal stagger-2 text-xl text-gray-500 leading-relaxed mb-8">
-          Clear decisions on websites, mobile apps, desktop software, AI, accessibility and the work that happens after launch.
-        </p>
-
-        <div class="reveal stagger-3 bg-white border border-gray-200 rounded-2xl p-3 shadow-sm">
-          <label for="blog-search" class="sr-only">Search blog posts</label>
-          <input
-            id="blog-search"
-            type="search"
-            placeholder="Search by keyword, topic, tools, or career goal..."
-            class="form-control form-control--muted text-sm"
-          />
-        </div>
+  <!-- HEADER -->
+  <section class="bl-hero">
+    <div class="container-custom bl-hero-row">
+      <div>
+        <h1>Insights from TechMigos</h1>
+        <p>Practical perspectives on building, launching and growing digital products.</p>
       </div>
+      <label for="blog-search" class="bl-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input id="blog-search" type="search" placeholder="Search articles" />
+      </label>
     </div>
   </section>
 
+  <!-- FEATURED POST -->
   {featuredPost && (
-    <section class="pb-16 bg-white">
+    <section class="bl-featured-wrap">
       <div class="container-custom">
-        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 reveal">Featured Post</p>
-        <a href={`/blog/${entrySlug(featuredPost)}`} class="group block bg-gray-50 rounded-3xl overflow-hidden hover:shadow-2xl transition-[box-shadow,transform,border-color] duration-500 border border-gray-100 reveal">
-          <div class="grid lg:grid-cols-2 gap-0">
-            <div class="relative overflow-hidden">
-              <img
-                src={featuredPost.data.heroImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop'}
-                alt={featuredPost.data.title}
-                class="w-full h-full object-cover min-h-[300px] transform group-hover:scale-105 transition-transform duration-700"
-                loading="eager"
-                width="800"
-                height="600"
-              />
-              <div class="absolute inset-0 bg-gradient-to-r from-transparent to-gray-50/20 group-hover:opacity-0 transition-opacity duration-300"></div>
+        <a href={`/blog/${entrySlug(featuredPost)}`} class="bl-featured">
+          <div class="bl-featured-media">
+            <img
+              src={featuredPost.data.heroImage || '/images/og/blog.png'}
+              alt={featuredPost.data.title}
+              loading="eager"
+              decoding="async"
+              width="800"
+              height="520"
+            />
+          </div>
+          <div class="bl-featured-body">
+            <span class="bl-kicker">Featured · {featuredPost.data.category}</span>
+            <h2>{featuredPost.data.title}</h2>
+            <p>{featuredPost.data.seoDescription || featuredPost.data.description}</p>
+            <div class="bl-meta">
+              <span>{featuredPost.data.author}</span>
+              <i>•</i>
+              <span>{featuredPost.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              <i>•</i>
+              <span>{featuredPost.data.readTime || 6} min read</span>
             </div>
-            <div class="p-8 lg:p-12 flex flex-col justify-center">
-              <span class="section-eyebrow mb-4" style="width:fit-content">{featuredPost.data.category}</span>
-              <h2 class="text-2xl lg:text-3xl font-extrabold text-gray-900 mb-4 group-hover:text-primary-600 transition-colors leading-tight">
-                {featuredPost.data.title}
-              </h2>
-              <p class="text-gray-600 mb-6 leading-relaxed">{featuredPost.data.seoDescription || featuredPost.data.description}</p>
-              <div class="flex items-center text-sm text-gray-500 gap-3 flex-wrap">
-                <span class="font-medium text-gray-700">{featuredPost.data.author}</span>
-                <span class="w-1 h-1 rounded-full bg-gray-400"></span>
-                <span>{featuredPost.data.pubDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-                <span class="w-1 h-1 rounded-full bg-gray-400"></span>
-                <span>{featuredPost.data.readTime || 6} min read</span>
-              </div>
-              <div class="mt-6 inline-flex items-center gap-2 text-primary-600 font-semibold text-sm group-hover:gap-3 transition-[gap]">
-                Read Article
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-              </div>
-            </div>
+            <span class="bl-read">Read article <span aria-hidden="true">→</span></span>
           </div>
         </a>
       </div>
     </section>
   )}
 
-  <div class="sticky top-20 z-40 bg-white/85 backdrop-blur-xl border-b border-gray-100 shadow-sm">
-    <div class="container-custom py-4">
-      <div class="flex flex-wrap justify-center gap-2" id="category-filters">
-        {categories.map((category) => (
-          <button
-            class="category-filter px-5 py-2 rounded-full text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-300"
-            data-category={category}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <section class="section-padding bg-gray-50">
+  <!-- FILTER + COUNT + GRID -->
+  <section class="bl-list-section">
     <div class="container-custom">
-      <div class="mb-6 text-sm text-gray-500" id="results-count">Showing {recentPosts.length} posts</div>
-      {recentPosts.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="posts-grid">
-          {recentPosts.map((post, i) => (
-            <article
-              class={`post-item group bg-white rounded-2xl overflow-hidden border border-slate-200/80 glow-card stagger-${i + 1} reveal flex flex-col justify-between h-full hover:-translate-y-1 hover:shadow-xl transition-all duration-300`}
-              data-category={post.data.category}
-              data-title={post.data.title.toLowerCase()}
-              data-description={(post.data.seoDescription || post.data.description).toLowerCase()}
-              data-tags={post.data.tags.join(' ').toLowerCase()}
+      <div class="bl-toolbar">
+        <div class="bl-filters" id="blog-filters" role="group" aria-label="Filter articles by category">
+          {categories.map((cat) => (
+            <button
+              type="button"
+              class:list={['bl-filter', { active: cat === 'All' }]}
+              data-category={cat}
+              aria-pressed={cat === 'All' ? 'true' : 'false'}
             >
-              <a href={`/blog/${entrySlug(post)}`} class="flex flex-col justify-between h-full">
-                <div>
-                  <div class="relative overflow-hidden aspect-[16/10] bg-slate-100">
-                    <img
-                      src={post.data.heroImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=500&fit=crop'}
-                      alt={post.data.title}
-                      class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                      width="800"
-                      height="500"
-                    />
-                    <div class="absolute top-3 left-3">
-                      <span class="px-3 py-1 bg-white/95 backdrop-blur-md text-primary-700 text-xs font-bold rounded-full shadow-sm border border-slate-100">
-                        {post.data.category}
-                      </span>
-                    </div>
-                  </div>
-                  <div class="p-6 pb-2">
-                    <div class="flex items-center gap-2 mb-3 text-xs text-gray-500 flex-wrap">
-                      <span>{post.data.readTime || 6} min read</span>
-                      <span>•</span>
-                      <span>{post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors leading-snug">
-                      {post.data.title}
-                    </h3>
-                    <p class="text-gray-500 text-sm mb-4 leading-relaxed line-clamp-2">{post.data.seoDescription || post.data.description}</p>
-                    <div class="flex flex-wrap gap-1.5 mb-2">
-                      {post.data.tags.slice(0, 3).map((tag: string) => (
-                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">#{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div class="px-6 pb-6 pt-4 border-t border-slate-100 flex items-center justify-between mt-auto">
-                  <span class="text-xs font-semibold text-gray-600">{post.data.author}</span>
-                  <span class="text-primary-600 text-xs font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    Read article
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </span>
-                </div>
-              </a>
-            </article>
+              {cat === 'All' ? 'All articles' : cat}
+            </button>
           ))}
         </div>
-      ) : (
-        <div class="text-center py-20 reveal">
-          <h3 class="text-2xl font-bold text-gray-900 mb-3">No posts yet</h3>
-          <p class="text-gray-500">We are working on great content. Check back soon.</p>
+        <span id="blog-count" class="bl-count" role="status" aria-live="polite">
+          {recentPosts.length} {recentPosts.length === 1 ? 'post' : 'posts'}
+        </span>
+      </div>
+
+      <div class="bl-grid" id="blog-grid">
+        {recentPosts.map((post) => (
+          <a
+            href={`/blog/${entrySlug(post)}`}
+            class="bl-card"
+            data-category={post.data.category}
+            data-search={`${post.data.title} ${post.data.description} ${post.data.category} ${(post.data.tags || []).join(' ')}`.toLowerCase()}
+          >
+            <div class="bl-card-media">
+              <img
+                src={post.data.heroImage || '/images/og/blog.png'}
+                alt={post.data.title}
+                loading="lazy"
+                decoding="async"
+                width="640"
+                height="400"
+              />
+            </div>
+            <div class="bl-card-body">
+              <span class="bl-card-cat">{post.data.category}</span>
+              <h3>{post.data.title}</h3>
+              <div class="bl-card-foot">
+                <span class="bl-time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  {post.data.readTime || 6} min read
+                </span>
+                <span class="bl-read">Read article <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div id="blog-empty" class="bl-empty hidden">
+        <p>No articles match your search.</p>
+        <button type="button" id="blog-reset" class="btn-ghost">Clear filters</button>
+      </div>
+
+      <nav id="blog-pagination" class="bl-pagination" aria-label="Pagination"></nav>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER STRIP -->
+  <section class="bl-news-wrap">
+    <div class="container-custom">
+      <div class="bl-news">
+        <div>
+          <h2>Get practical technology insights</h2>
+          <p>Fresh perspectives on product, engineering and growth, delivered to your inbox.</p>
         </div>
-      )}
+        <form id="blog-newsletter-form" class="bl-news-form">
+          <input type="text" name="company_website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="blog-news-email" class="sr-only">Email address</label>
+          <input id="blog-news-email" name="email" type="email" required placeholder="Enter your email" autocomplete="email" />
+          <button type="submit" id="blog-news-btn">Subscribe</button>
+        </form>
+        <p id="blog-news-status" class="bl-news-status" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  @reference "../../styles/global.css";
-
-  .category-filter { @apply text-gray-600 bg-white border border-gray-200 hover:border-primary-300 hover:text-primary-600; }
-  .category-filter.active {
-    background: linear-gradient(135deg, #4F46E5, #06B6D4);
-    @apply text-white border-transparent shadow-md;
+  .bl-hero {
+    padding: clamp(5.2rem, 6.4vw, 6rem) 0 clamp(1.3rem, 2.2vw, 1.8rem);
+    background: #f2fbf7;
+    border-bottom: 1px solid #d5f0e5;
   }
-  .post-item { transition: opacity 0.35s ease, transform 0.35s ease; }
-  .post-item.hidden-filter { opacity: 0; pointer-events: none; transform: scale(0.96); }
+  .bl-hero-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem;
+  }
+  .bl-hero h1 {
+    margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800;
+    letter-spacing: -0.035em; color: #0f2e26; line-height: 1.08;
+  }
+  .bl-hero p { margin: 0.35rem 0 0; font-size: 0.96rem; color: #436b60; }
+  .bl-search {
+    display: flex; align-items: center; gap: 0.5rem; width: min(21rem, 100%);
+    padding: 0.52rem 0.95rem; border-radius: 999px; background: #ffffff;
+    border: 1px solid #cbece0; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bl-search:focus-within { border-color: #059669; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14); }
+  .bl-search svg { width: 1rem; height: 1rem; color: #5b8276; flex-shrink: 0; }
+  .bl-search input { width: 100%; border: 0; outline: none; background: transparent; font-size: 0.88rem; color: #0f2e26; }
+
+  .bl-featured-wrap { padding: clamp(1.6rem, 3vw, 2.2rem) 0 0.8rem; background: #f8fcfa; }
+  .bl-featured {
+    display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 0;
+    background: #ffffff; border: 1px solid #d5f0e5; border-radius: 1.2rem; overflow: hidden;
+    box-shadow: 0 18px 40px -30px rgba(15, 46, 38, 0.28);
+    transition: border-color 0.22s ease, transform 0.22s ease;
+  }
+  .bl-featured:hover { border-color: #10b981; transform: translateY(-2px); }
+  .bl-featured-media { aspect-ratio: 16 / 10; background: #eaf7f1; overflow: hidden; }
+  .bl-featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bl-featured-body { padding: clamp(1.3rem, 2.8vw, 2.2rem); display: flex; flex-direction: column; justify-content: center; gap: 0.7rem; }
+  .bl-kicker { font-size: 0.76rem; font-weight: 800; color: #059669; letter-spacing: 0.04em; }
+  .bl-featured-body h2 { margin: 0; font-size: clamp(1.45rem, 2.6vw, 2.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; color: #0f2e26; }
+  .bl-featured-body p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: #436b60; }
+  .bl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.8rem; color: #5b8276; font-weight: 600; }
+  .bl-meta i { font-style: normal; opacity: 0.5; }
+  .bl-read { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.84rem; font-weight: 700; color: #059669; margin-top: 0.25rem; }
+
+  .bl-list-section { padding: 1.4rem 0 clamp(2rem, 3.4vw, 2.6rem); background: #f8fcfa; }
+  .bl-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 1.4rem; }
+  .bl-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .bl-filter {
+    padding: 0.42rem 0.95rem; border-radius: 999px; border: 1px solid #cbece0;
+    background: #ffffff; color: #0f2e26; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .bl-filter:hover { border-color: #10b981; color: #059669; }
+  .bl-filter.active { background: #059669; border-color: #059669; color: #ffffff; }
+  .bl-count { font-size: 0.82rem; font-weight: 700; color: #436b60; }
+
+  .bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .bl-card {
+    display: flex; flex-direction: column; height: 100%; background: #ffffff;
+    border: 1px solid #d5f0e5; border-radius: 1rem; overflow: hidden;
+    transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .bl-card:hover { border-color: #10b981; transform: translateY(-3px); box-shadow: 0 18px 36px -26px rgba(5, 150, 105, 0.35); }
+  .bl-card.is-hidden { display: none; }
+  .bl-card-media { aspect-ratio: 16 / 10; background: #eaf7f1; overflow: hidden; }
+  .bl-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bl-card-body { padding: 1rem 1.05rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+  .bl-card-cat { font-size: 0.72rem; font-weight: 800; color: #059669; }
+  .bl-card-body h3 { margin: 0; font-size: 1.04rem; font-weight: 800; line-height: 1.3; color: #0f2e26; flex: 1; }
+  .bl-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.5rem; padding-top: 0.65rem; border-top: 1px solid #eef8f4; }
+  .bl-time { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.76rem; color: #5b8276; font-weight: 600; }
+  .bl-time svg { width: 0.9rem; height: 0.9rem; }
+
+  .bl-empty { text-align: center; padding: 2.5rem 1rem; color: #436b60; }
+  .bl-empty p { margin-bottom: 0.8rem; }
+
+  .bl-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 1.8rem; }
+  .bl-page-btn {
+    min-width: 2.25rem; height: 2.25rem; padding-inline: 0.75rem; border-radius: 0.55rem;
+    border: 1px solid #cbece0; background: #ffffff; color: #0f2e26;
+    font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .bl-page-btn.active { background: #059669; border-color: #059669; color: #ffffff; }
+  .bl-page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .bl-news-wrap { padding: 0 0 clamp(2.2rem, 3.6vw, 3rem); background: #f8fcfa; }
+  .bl-news {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.3rem, 2.8vw, 2.1rem);
+    border-radius: 1.1rem; background: #e3f6ee; border: 1px solid #c3e8d9;
+  }
+  .bl-news h2 { margin: 0; font-size: 1.28rem; font-weight: 800; color: #0f2e26; }
+  .bl-news p { margin: 0.2rem 0 0; font-size: 0.86rem; color: #436b60; }
+  .bl-news-form { display: flex; flex-wrap: wrap; gap: 0.55rem; flex: 1; justify-content: flex-end; min-width: 16rem; }
+  .bl-news-form input {
+    width: min(19rem, 100%); padding: 0.6rem 0.9rem; border-radius: 0.65rem;
+    border: 1px solid #bce4d3; background: #ffffff; font-size: 0.88rem; color: #0f2e26;
+  }
+  .bl-news-form button {
+    padding: 0.6rem 1.25rem; border-radius: 0.65rem; border: 0;
+    background: #059669; color: #ffffff; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+  }
+  .bl-news-form button:hover { background: #047857; }
+  .bl-news-status { width: 100%; font-size: 0.8rem; font-weight: 600; color: #047857; margin: 0; }
+
+  @media (max-width: 960px) {
+    .bl-featured { grid-template-columns: 1fr; }
+    .bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .bl-grid { grid-template-columns: 1fr; }
+    .bl-news-form { justify-content: flex-start; }
+  }
 </style>
 
 <script>
-  const initBlog = () => {
-  const filters = Array.from(document.querySelectorAll('.category-filter'));
-  const posts = Array.from(document.querySelectorAll<HTMLElement>('.post-item'));
-  const searchInput = document.getElementById('blog-search');
-  const resultsCount = document.getElementById('results-count');
+  function initBlog() {
+    const cards = [...document.querySelectorAll<HTMLElement>('.bl-card')];
+    const filters = [...document.querySelectorAll<HTMLButtonElement>('.bl-filter')];
+    const search = document.getElementById('blog-search') as HTMLInputElement | null;
+    const count = document.getElementById('blog-count');
+    const empty = document.getElementById('blog-empty');
+    const pagination = document.getElementById('blog-pagination');
+    const perPage = 9;
+    let activeCat = 'All';
+    let page = 1;
 
-  let activeCategory = 'All';
-  let query = '';
+    function render() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const matched = cards.filter((c) => {
+        const catOk = activeCat === 'All' || c.dataset.category === activeCat;
+        const qOk = !q || (c.dataset.search || '').includes(q);
+        return catOk && qOk;
+      });
+      const totalPages = Math.max(1, Math.ceil(matched.length / perPage));
+      if (page > totalPages) page = totalPages;
+      const start = (page - 1) * perPage;
+      const visible = new Set(matched.slice(start, start + perPage));
 
-  function applyFilters() {
-    let visibleCount = 0;
+      cards.forEach((c) => c.classList.toggle('is-hidden', !visible.has(c)));
+      empty?.classList.toggle('hidden', matched.length !== 0);
+      if (count) count.textContent = `${matched.length} ${matched.length === 1 ? 'post' : 'posts'}`;
 
-    posts.forEach((post) => {
-      const category = post.getAttribute('data-category') || '';
-      const title = post.getAttribute('data-title') || '';
-      const description = post.getAttribute('data-description') || '';
-      const tags = post.getAttribute('data-tags') || '';
-      const matchesCategory = activeCategory === 'All' || activeCategory === category;
-      const matchesSearch = !query || `${title} ${description} ${tags}`.includes(query);
-      const show = matchesCategory && matchesSearch;
-
-      if (show) {
-        visibleCount += 1;
-        post.classList.remove('hidden-filter');
-        post.style.display = 'block';
-      } else {
-        post.classList.add('hidden-filter');
-        setTimeout(() => {
-          if (post.classList.contains('hidden-filter')) {
-            post.style.display = 'none';
+      if (pagination) {
+        pagination.innerHTML = '';
+        if (totalPages > 1) {
+          for (let p = 1; p <= totalPages; p++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `bl-page-btn${p === page ? ' active' : ''}`;
+            b.textContent = String(p);
+            b.addEventListener('click', () => { page = p; render(); window.scrollTo({ top: 380, behavior: 'smooth' }); });
+            pagination.appendChild(b);
           }
-        }, 300);
+          if (page < totalPages) {
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.className = 'bl-page-btn';
+            next.textContent = 'Next →';
+            next.addEventListener('click', () => { page++; render(); window.scrollTo({ top: 380, behavior: 'smooth' }); });
+            pagination.appendChild(next);
+          }
+        }
+      }
+    }
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.category || 'All';
+        page = 1;
+        filters.forEach((f) => {
+          const active = f === btn;
+          f.classList.toggle('active', active);
+          f.setAttribute('aria-pressed', String(active));
+        });
+        render();
+      });
+    });
+
+    search?.addEventListener('input', () => { page = 1; render(); });
+    document.getElementById('blog-reset')?.addEventListener('click', () => {
+      if (search) search.value = '';
+      activeCat = 'All';
+      page = 1;
+      filters.forEach((f) => {
+        const isAll = f.dataset.category === 'All';
+        f.classList.toggle('active', isAll);
+        f.setAttribute('aria-pressed', String(isAll));
+      });
+      render();
+    });
+
+    // Inline newsletter subscribe
+    const nForm = document.getElementById('blog-newsletter-form') as HTMLFormElement | null;
+    const nStatus = document.getElementById('blog-news-status');
+    nForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(nForm);
+      if (String(fd.get('company_website') || '').trim()) {
+        nForm.reset();
+        if (nStatus) nStatus.textContent = 'Thanks for subscribing.';
+        return;
+      }
+      const email = String(fd.get('email') || '').trim();
+      const firebase = (window as any).tmFirebase;
+      if (!firebase) {
+        if (nStatus) nStatus.textContent = 'Please email info@techmigos.com to subscribe.';
+        return;
+      }
+      try {
+        const { error } = await firebase.from('newsletter_subscribers').insert([{ email, source_path: '/blog' }]);
+        if (error) throw new Error(error.message);
+        nForm.reset();
+        if (nStatus) nStatus.textContent = 'Subscribed! Check your inbox for future insights.';
+      } catch {
+        if (nStatus) nStatus.textContent = 'Could not subscribe right now. Please try again.';
       }
     });
 
-    if (resultsCount) {
-      resultsCount.textContent = `Showing ${visibleCount} post${visibleCount === 1 ? '' : 's'}`;
-    }
+    render();
   }
 
-  filters.forEach((filter) => {
-    filter.addEventListener('click', () => {
-      activeCategory = filter.getAttribute('data-category') || 'All';
-      filters.forEach((item) => item.classList.remove('active'));
-      filter.classList.add('active');
-      applyFilters();
-    });
-  });
-
-  searchInput?.addEventListener('input', (event) => {
-    const target = event.target;
-    if (target instanceof HTMLInputElement) {
-      query = target.value.trim().toLowerCase();
-      applyFilters();
-    }
-  });
-
-  const defaultFilter = document.querySelector('.category-filter[data-category="All"]');
-  defaultFilter?.classList.add('active');
-  applyFilters();
-  };
   initBlog();
   document.addEventListener('astro:page-load', initBlog);
 </script>

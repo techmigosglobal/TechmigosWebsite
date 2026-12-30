@@ -9,7 +9,7 @@ const services = [
     id: 'web',
     icon: 'web',
     title: 'Web Application Development',
-    color: 'from-indigo-500 to-blue-500',
+    color: 'from-emerald-500 to-teal-500',
     description: [
       'We build high-performance web applications designed for performance and usability. Our engineers are experts in modern JavaScript frameworks and server-side technologies.',
       'From e-commerce platforms to enterprise dashboards, we architect solutions that scale with your business — following best practices in code quality, testing, and CI/CD to ensure long-term maintainability.',
@@ -28,7 +28,7 @@ const services = [
     id: 'mobile',
     icon: 'mobile',
     title: 'Mobile Apps',
-    color: 'from-blue-500 to-cyan-500',
+    color: 'from-teal-500 to-teal-500',
     description: [
       'We create native and cross-platform mobile applications that deliver exceptional user experiences on both iOS and Android. We work across the mobile product lifecycle.',
       'Whether you need React Native for speed or native Swift/Kotlin for peak performance, we have the expertise. We follow platform-specific guidelines ensuring your app feels native on every device.',
@@ -47,7 +47,7 @@ const services = [
     id: 'desktop',
     icon: 'web',
     title: 'Desktop Software',
-    color: 'from-blue-500 to-cyan-500',
+    color: 'from-teal-500 to-teal-500',
     description: [
       'We design and build desktop software for Windows, macOS and Linux.',
       'From focused utilities to full business applications, we create workflows that fit the way your team works.',
@@ -79,7 +79,7 @@ const services = [
     id: 'backend',
     icon: 'backend',
     title: 'Backend Development',
-    color: 'from-cyan-500 to-sky-500',
+    color: 'from-teal-500 to-teal-500',
     description: [
       'We engineer robust backend systems that power your product\'s core workflows with speed, reliability, and security. From APIs to distributed services, we build foundations that scale.',
       'Our team designs clean domain models, resilient service boundaries, and optimized data access patterns to keep your systems maintainable as traffic and complexity grow.',
@@ -173,7 +173,7 @@ const bestFit: Record<string, string> = {
   description="TechMigos offers web, mobile and desktop development, QA automation, backend engineering, AI/ML integration, consulting, and technical training."
 >
   <!-- HERO -->
-  <section class="service-hero pt-32 pb-12 sm:pt-36 sm:pb-16 relative overflow-hidden">
+  <section class="service-hero pt-24 pb-10 sm:pt-28 sm:pb-12 relative overflow-hidden">
     <div class="container-custom relative z-10">
       <nav class="mb-8 reveal" aria-label="Breadcrumb">
         <ol class="flex items-center space-x-2 text-sm">
@@ -203,7 +203,7 @@ const bestFit: Record<string, string> = {
   </section>
 
   <!-- SERVICE QUICK LINKS -->
-  <div class="sticky top-20 z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100 shadow-sm">
+  <div class="sticky top-16 z-40 bg-[#f2fbf7]/92 backdrop-blur-xl border-b border-[#cbece0] shadow-sm">
     <div class="container-custom py-3">
       <nav aria-label="Service sections" class="service-nav flex gap-2 overflow-x-auto py-1">
         {services.map(s => (
@@ -266,7 +266,7 @@ const bestFit: Record<string, string> = {
               <div class="lg:col-span-2 reveal-right">
                 <div class="bg-slate-50/90 rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
                   <h3 class="font-bold text-slate-900 mb-5 flex items-center gap-2.5">
-                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs bg-gradient-to-r from-blue-600 to-cyan-500 font-bold shadow-xs">✓</span>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs bg-gradient-to-r from-teal-600 to-teal-500 font-bold shadow-xs">✓</span>
                     <span>What We Deliver</span>
                   </h3>
                   <ul class="space-y-3.5">
@@ -334,7 +334,7 @@ const bestFit: Record<string, string> = {
 
   <!-- CTA -->
   <section class="py-24 relative overflow-hidden">
-    <div class="absolute inset-0 animate-gradient-shift" style="background: linear-gradient(135deg,#2563eb,#0ea5e9,#06b6d4,#2563eb); background-size:300% 300%;"></div>
+    <div class="absolute inset-0 animate-gradient-shift" style="background: linear-gradient(135deg,#059669,#0ea5e9,#14B8A6,#059669); background-size:300% 300%;"></div>
     <div class="container-custom relative z-10 text-center reveal">
       <h2 class="text-4xl sm:text-5xl font-extrabold text-white mb-6">Ready to start your project?</h2>
       <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto">Free consultation, no commitment required. Let's see what we can build together.</p>
@@ -362,20 +362,20 @@ const bestFit: Record<string, string> = {
 </BaseLayout>
 
 <style>
-  .service-hero { background: radial-gradient(ellipse at 92% 20%, #ded9ff 0, transparent 58%), #f5f4ff; }
-  .service-chooser { background: #ffffffbd; border: 1px solid #d9d3fa; border-radius: 1rem; padding: 1rem 1.15rem; }
-  .service-chooser p { margin-bottom: .35rem; color: #4b3a91; font-size: .85rem; font-weight: 750; }
-  .service-chooser a { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 2.75rem; padding-block: .5rem; border-top: 1px solid #e2ddf8; color: #26204d; font-weight: 650; }
-  .service-chooser a:hover { color: #4f35b3; }
-  .service-nav { scrollbar-width: thin; scrollbar-color: #bfb2ec transparent; }
-  .service-nav a[aria-current="location"] { color: #4427a7; background: #eee8ff; }
-  .service-detail { min-width: 0; border-bottom: 1px solid #e8e3f6; padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .service-hero { background: radial-gradient(ellipse at 92% 20%, rgba(16, 185, 129, 0.16) 0, transparent 58%), #f2fbf7; }
+  .service-chooser { background: rgba(255, 255, 255, 0.88); border: 1px solid #cbece0; border-radius: 1rem; padding: 1rem 1.15rem; }
+  .service-chooser p { margin-bottom: .35rem; color: #059669; font-size: .85rem; font-weight: 750; }
+  .service-chooser a { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 2.75rem; padding-block: .5rem; border-top: 1px solid #dcf3ea; color: #0f2e26; font-weight: 650; }
+  .service-chooser a:hover { color: #059669; }
+  .service-nav { scrollbar-width: thin; scrollbar-color: #6ee7b7 transparent; }
+  .service-nav a[aria-current="location"] { color: #047857; background: #d1fae5; }
+  .service-detail { min-width: 0; border-bottom: 1px solid #cbece0; padding-bottom: clamp(2rem, 4vw, 3rem); }
   .service-detail:last-child { padding-bottom: 0; border-bottom: 0; }
   .service-faq summary { cursor: pointer; list-style: none; }
   .service-faq summary::-webkit-details-marker { display: none; }
   .service-faq[open] .faq-icon { transform: rotate(180deg); }
-  :is(.service-chooser a, .service-faq summary):focus-visible { outline: 2px solid #4f35b3; outline-offset: 3px; }
-  .service-nav a:focus-visible { outline: 2px solid #4f35b3; outline-offset: -2px; }
+  :is(.service-chooser a, .service-faq summary):focus-visible { outline: 2px solid #059669; outline-offset: 3px; }
+  .service-nav a:focus-visible { outline: 2px solid #059669; outline-offset: -2px; }
 </style>
 
 <script>

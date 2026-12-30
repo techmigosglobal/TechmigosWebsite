@@ -2,7 +2,7 @@
 title: "The Complete MVP Development Roadmap for Indian Startups"
 seoTitle: "MVP Development Roadmap for Indian Startups"
 seoDescription: "A practical MVP roadmap for Indian startups covering discovery, scope, design, engineering, launch and evidence-based iteration."
-heroImage: "/images/portfolio/workora/screenshots/screen-04.webp"
+heroImage: "/images/blog/mvp-roadmap-indian-startups.webp"
 pubDate: 2026-11-06
 updatedDate: 2026-11-06
 author: "TechMigos team"

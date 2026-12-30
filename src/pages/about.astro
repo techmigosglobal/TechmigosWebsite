@@ -2,578 +2,637 @@
 export const prerender = true;
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadSiteContent } from '../lib/siteContent';
 
-const enterpriseMetrics = [
-  {
-    value: '45+',
-    counter: '45+',
-    label: 'Enterprise & Scaleup Deployments',
-    description: 'Production-grade web, mobile, and cloud platforms shipped on schedule.',
-    highlight: '100% Delivery Success',
-  },
-  {
-    value: '99.98%',
-    counter: '99.98%',
-    label: 'Average System Availability',
-    description: 'Fault-tolerant distributed architectures built for high-throughput concurrency.',
-    highlight: 'Tier-1 Reliability',
-  },
-  {
-    value: '< 14 Days',
-    counter: '14 Days',
-    label: 'Discovery to Technical Blueprint',
-    description: 'Rapid validation, threat modeling, and prototype verification before sprint build.',
-    highlight: 'De-Risked Velocity',
-  },
-  {
-    value: '0',
-    counter: '0',
-    label: 'Critical Vulnerability Tolerance',
-    description: 'Automated CI/CD security scanning, static code analysis, and ISO/SOC2 rigor.',
-    highlight: 'DevSecOps Standards',
-  },
-];
+const { projects } = await loadSiteContent();
+const featuredProducts = ['focus-today', 'notiva', 'techmigos-hub'].flatMap((slug) =>
+  projects.filter((project) => project.slug === slug)
+);
 
-const pillars = [
-  {
-    id: 'cloud',
-    badge: 'Enterprise Architecture',
-    title: 'Cloud Systems & Distributed Infrastructure',
-    description: 'Engineered for high concurrency, sub-second latency, and horizontal scalability across multi-cloud environments (AWS, GCP, Azure).',
-    capabilities: [
-      'Microservices & Event-Driven Topologies',
-      'High-Throughput REST, GraphQL & gRPC APIs',
-      'Zero-Downtime CI/CD & Infrastructure as Code',
-      'Database Optimization & Redis Caching Layers',
-    ],
-    iconSvg: `<svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>`,
-  },
+const capabilities = [
   {
     id: 'web',
-    badge: 'Digital Platforms',
-    title: 'High-Impact Web Applications & Portals',
-    description: 'Modern frontend ecosystems designed with Astro, Next.js, and React for lightning-fast Core Web Vitals, enterprise security, and seamless user experiences.',
-    capabilities: [
-      'High-Performance Modern Web Architectures',
-      'Micro-Frontends & Design Token Systems',
-      'Strict WCAG 2.1 AA Accessibility & Global SEO',
-      'Real-Time Collaboration & State Synchronization',
+    tab: 'Web & backend',
+    title: 'Web & backend platforms',
+    summary: 'Build reliable, maintainable web applications and APIs tailored to your business workflow.',
+    items: [
+      'Business portals and admin dashboards',
+      'Fast, SEO-ready websites and e-commerce',
+      'REST APIs, databases and third-party integrations',
     ],
-    iconSvg: `<svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
+    tags: ['Astro', 'React', 'Next.js', 'Node.js', 'PostgreSQL'],
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
   },
   {
     id: 'mobile',
-    badge: 'Omnichannel Mobility',
-    title: 'Cross-Platform Mobile & Desktop Suites',
-    description: 'Native iOS/Android, Flutter, and cross-platform desktop applications engineered for fluid 60fps interaction and secure enterprise sync.',
-    capabilities: [
-      'Native Swift/Kotlin & Flutter Ecosystems',
-      'Robust Offline-First Data Synchronization',
-      'Biometric Security & Hardware Telemetry',
-      'Cross-Platform Windows, macOS & Linux Tools',
+    tab: 'Mobile & desktop',
+    title: 'Mobile & desktop engineering',
+    summary: 'Build practical applications across mobile and desktop operating systems.',
+    items: [
+      'Android and iOS applications',
+      'Windows, macOS and Linux tools',
+      'Offline workflows and synchronization',
     ],
-    iconSvg: `<svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>`,
+    tags: ['Flutter', 'Qt', 'C++', 'Kotlin', 'React Native'],
+    icon: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/>',
+  },
+  {
+    id: 'cloud',
+    tab: 'Cloud & deployment',
+    title: 'Cloud & deployment',
+    summary: 'Keep releases smooth, monitored and easy for your team to maintain.',
+    items: [
+      'Firebase, cloud hosting and CI/CD pipelines',
+      'Security-conscious configuration and access control',
+      'Monitoring, backups and release checklists',
+    ],
+    tags: ['Firebase', 'Docker', 'Vercel', 'Linux', 'GitHub Actions'],
+    icon: '<path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>',
   },
   {
     id: 'ai',
-    badge: 'Cognitive Automation',
-    title: 'Applied AI & Autonomous Agent Workflows',
-    description: 'Pragmatic AI integration that embeds intelligent agent pipelines, custom RAG architectures, and predictive analytics into core operational workflows.',
-    capabilities: [
-      'Domain-Specific LLM & Agentic Workflows',
-      'Secure Vector Embeddings & Hybrid RAG Retrieval',
-      'Automated Document Processing & Extraction',
-      'Real-Time Predictive Intelligence & Telemetry',
+    tab: 'AI & automation',
+    title: 'AI & automation',
+    summary: 'Add practical automation and AI features where they genuinely save time.',
+    items: [
+      'Document extraction and structured workflows',
+      'Search, summarization and assistant integrations',
+      'Clear evaluation before shipping to users',
     ],
-    iconSvg: `<svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
+    tags: ['Python', 'LLMs', 'APIs', 'Automation', 'QA'],
+    icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
   },
 ];
 
-const governancePhases = [
+const stages = [
   {
-    phase: '01',
-    name: 'Discovery & Threat Modeling',
-    focus: 'Clarity Over Assumption',
-    description: 'We deconstruct business logic, map integration boundaries, and conduct risk modeling before committing sprint capital.',
-    deliverable: 'Architecture Decision Record (ADR), threat model, and interactive specification.',
+    num: '01',
+    tab: 'Discover',
+    title: 'Understand your business',
+    summary: 'Identify business requirements, target users, challenges and success criteria.',
+    deliverables: ['Requirements document', 'Proposed architecture', 'Project scope and estimate'],
+    icon: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   },
   {
-    phase: '02',
-    name: 'Thin-Slice Prototyping',
-    focus: 'Rapid Validation',
-    description: 'We build functional, end-to-end technical slices early to validate concurrency benchmarks, data schemas, and user workflows.',
-    deliverable: 'Clickable prototype, proven data contracts, and stakeholder alignment.',
+    num: '02',
+    tab: 'Design',
+    title: 'Shape the user experience',
+    summary: 'Turn ideas into clear screens, flows and testable prototypes before full development.',
+    deliverables: ['Wireframes and key screens', 'Interactive prototype', 'Component and style direction'],
+    icon: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>',
   },
   {
-    phase: '03',
-    name: 'Rigorous Sprint Engineering',
-    focus: 'DevSecOps & Reliability',
-    description: 'Bi-weekly sprint iterations accompanied by automated unit, integration, and E2E test suites with zero regression tolerance.',
-    deliverable: 'Production-ready candidate builds with comprehensive test pass reports.',
+    num: '03',
+    tab: 'Develop',
+    title: 'Build, review and test',
+    summary: 'Develop in focused milestones with regular demos, security testing and vulnerability management.',
+    deliverables: ['Working preview builds', 'Functional and mobile QA', 'Regular progress updates'],
+    icon: '<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>',
   },
   {
-    phase: '04',
-    name: 'Zero-Downtime Rollout & SLA',
-    focus: 'Production Stewardship',
-    description: 'Seamless cutovers, blue/green deployments, real-time APM telemetry, and dedicated post-launch SLA support.',
-    deliverable: 'Automated monitoring dashboards, runbooks, and enterprise operational handoff.',
+    num: '04',
+    tab: 'Launch',
+    title: 'Release and support',
+    summary: 'Deploy reliably, hand over documentation and plan ongoing improvements with your team.',
+    deliverables: ['Production deployment', 'Project handover notes', 'Ongoing support plan'],
+    icon: '<path d="M5 13l4 4L19 7"/>',
   },
 ];
 
 const values = [
-  {
-    title: 'Architectural Rigor',
-    description: 'We write clean, modular, self-documenting code with zero shortcuts on test coverage and maintainability.',
-    icon: `<svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
-  },
-  {
-    title: 'Fiduciary Stewardship',
-    description: 'We treat client capital, cloud infrastructure budgets, and production uptime with the diligence of equity partners.',
-    icon: `<svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
-  },
-  {
-    title: 'Radical Transparency',
-    description: 'No opaque sprint blockers. Shared live repositories, verifiable build artifacts, and weekly executive telemetry.',
-    icon: `<svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`,
-  },
-  {
-    title: 'DevSecOps by Default',
-    description: 'Security is embedded into every commit through automated dependency scanning, static code analysis, and role gating.',
-    icon: `<svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>`,
-  },
-  {
-    title: 'High-Velocity Cadence',
-    description: 'Two-week sprint cadences delivering tangible, demonstrable increments that accelerate your go-to-market advantage.',
-    icon: `<svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
-  },
-  {
-    title: 'Measurable Commercial ROI',
-    description: 'We hold ourselves accountable to commercial metrics—customer conversion, compute efficiency, and user retention.',
-    icon: `<svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
-  },
+  { title: 'Integrity', detail: 'Honest commitments and responsible decisions.', icon: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>' },
+  { title: 'Engineering excellence', detail: 'Maintainable, reliable and practical software.', icon: '<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>' },
+  { title: 'Transparency', detail: 'Clear communication throughout development.', icon: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' },
+  { title: 'Ownership', detail: 'Responsibility for the work we undertake.', icon: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>' },
+  { title: 'Continuous learning', detail: 'Constantly improving our technical capabilities.', icon: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>' },
+  { title: 'Customer focus', detail: 'Solving meaningful business problems.', icon: '<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M15 20c0-2 1.5-3.5 4-4"/>' },
 ];
 
-const technologies = [
-  { name: 'React', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Next.js', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-  { name: 'Vue.js', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg' },
-  { name: 'TypeScript', category: 'Frontend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-  { name: 'Node.js', category: 'Backend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'Python', category: 'Backend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-  { name: 'C++', category: 'Backend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg' },
-  { name: 'Rust', category: 'Backend', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg' },
-  { name: 'Kotlin', category: 'Mobile', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg' },
-  { name: 'Swift', category: 'Mobile', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg' },
-  { name: 'Flutter', category: 'Mobile', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-  { name: 'React Native', category: 'Mobile', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'PostgreSQL', category: 'Database', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name: 'MySQL', category: 'Database', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-  { name: 'Redis', category: 'Database', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg' },
-  { name: 'Docker', category: 'DevOps', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-  { name: 'Figma', category: 'Design', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
-  { name: 'TensorFlow', category: 'AI/ML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
+const techCategories = ['Web', 'Mobile', 'Backend', 'Desktop', 'Data & DevOps'];
+const techStack = [
+  { name: 'Astro', cat: 'Web', abbr: 'As' },
+  { name: 'React', cat: 'Web', abbr: 'Re' },
+  { name: 'Next.js', cat: 'Web', abbr: 'Nx' },
+  { name: 'Tailwind CSS', cat: 'Web', abbr: 'Tw' },
+  { name: 'TypeScript', cat: 'Web', abbr: 'TS' },
+  { name: 'Flutter', cat: 'Mobile', abbr: 'Fl' },
+  { name: 'Kotlin', cat: 'Mobile', abbr: 'Kt' },
+  { name: 'React Native', cat: 'Mobile', abbr: 'RN' },
+  { name: 'Node.js', cat: 'Backend', abbr: 'Nd' },
+  { name: 'Python', cat: 'Backend', abbr: 'Py' },
+  { name: 'Go', cat: 'Backend', abbr: 'Go' },
+  { name: 'Firebase', cat: 'Backend', abbr: 'Fb' },
+  { name: 'Qt / C++', cat: 'Desktop', abbr: 'Qt' },
+  { name: 'Electron', cat: 'Desktop', abbr: 'El' },
+  { name: 'PostgreSQL', cat: 'Data & DevOps', abbr: 'PG' },
+  { name: 'Docker', cat: 'Data & DevOps', abbr: 'Dk' },
 ];
 ---
 
 <BaseLayout
-  title="About TechMigos | Enterprise Software Engineering"
+  title="About TechMigos — Software Engineering Studio"
   ogImage="/images/og/about.png"
-  description="TechMigos delivers enterprise digital engineering, cloud architecture, and high-performance product platforms. Learn about our leadership, governance, and technology stack."
+  description="TechMigos is a Hyderabad-based software engineering studio building practical web, mobile, and desktop products for startups, businesses, and education teams."
 >
-  <!-- ========================================
-       HERO: ENTERPRISE MNC CALIBER
-       ======================================== -->
-  <section id="about-hero" class="section-surface section-surface-mist section-spotlight pt-36 pb-20 relative overflow-hidden">
-    <canvas class="section-neural-canvas" data-network-canvas data-particle-count="48"></canvas>
-    <div class="section-orb -top-40 -right-40 w-96 h-96 bg-primary-100"></div>
-    <div class="section-orb -bottom-20 -left-20 w-80 h-80 bg-accent-100 opacity-45"></div>
-
-    <div class="container-custom relative z-10">
-      <div class="max-w-4xl">
-        <div class="reveal">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-primary-50 text-primary-700 border border-primary-200/80 shadow-sm mb-6">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Global Software Studio & Digital Advisory
-          </span>
+  <!-- 1. HERO -->
+  <section class="ab-hero">
+    <div class="container-custom ab-hero-grid">
+      <div class="ab-hero-copy">
+        <span class="ab-kicker">About TechMigos</span>
+        <h1>Building tomorrow, together.</h1>
+        <p>We are a Hyderabad-based software engineering studio building practical digital products for startups, businesses and education teams.</p>
+        <div class="ab-hero-actions">
+          <a href="/work" class="ab-btn-primary">Explore our work <span aria-hidden="true">→</span></a>
+          <a href="/contact" class="ab-btn-secondary">Talk to our team</a>
         </div>
-        <h1 class="reveal stagger-1 text-4xl sm:text-6xl font-black text-gray-900 mb-6 leading-[1.12] tracking-tight">
-          Engineering Mission-Critical Platforms for <br class="hidden sm:inline" />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-600">
-            Ambitious Global Enterprises
-          </span>.
-        </h1>
-        <p class="reveal stagger-2 text-lg sm:text-xl text-gray-600 max-w-3xl leading-relaxed mb-8">
-          TechMigos partners with forward-thinking enterprises and fast-scaling innovators to architect, engineer, and deploy high-concurrency digital platforms. We unite deep technical rigor, modern cloud paradigms, and human-centric design to transform complexity into sustained commercial momentum.
-        </p>
+      </div>
 
-        <div class="reveal stagger-3 flex flex-wrap items-center gap-4 mb-12">
-          <a href="/contact" class="btn-primary shine-hover shadow-lg shadow-primary-500/25 px-7 py-3.5 text-base rounded-xl font-semibold">
-            Consult Our Engineering Leads <span class="ml-2">→</span>
-          </a>
-          <a href="/work" class="btn-ghost px-7 py-3.5 text-base rounded-xl font-semibold bg-white/70 backdrop-blur-sm">
-            Review Case Studies
-          </a>
-        </div>
-
-        <!-- Trust Badges Bar -->
-        <div class="reveal stagger-4 pt-6 border-t border-gray-200/80 flex flex-wrap items-center gap-6 text-xs sm:text-sm font-medium text-gray-600">
-          <span class="flex items-center gap-2">
-            <span class="text-blue-600 font-bold">✓</span> SOC2 & ISO-Aligned Rigor
-          </span>
-          <span class="flex items-center gap-2">
-            <span class="text-blue-600 font-bold">✓</span> 99.98% High-Availability SLA
-          </span>
-          <span class="flex items-center gap-2">
-            <span class="text-blue-600 font-bold">✓</span> Dedicated Multi-Disciplinary Pods
-          </span>
-          <span class="flex items-center gap-2">
-            <span class="text-blue-600 font-bold">✓</span> Global Delivery & Clear Governance
-          </span>
+      <div class="ab-hero-visual">
+        <div class="ab-hero-card">
+          <img
+            src={featuredProducts[0]?.image || '/images/portfolio/focus-today/cover-focus-today-no-discover.webp'}
+            alt="TechMigos shipped product showcase"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================
-       ENTERPRISE IMPACT TELEMETRY (METRICS)
-       ======================================== -->
-  <section id="about-metrics" class="py-16 bg-white border-y border-slate-100 relative">
+  <!-- 2. WHO WE ARE + MISSION & VISION -->
+  <section class="ab-section ab-who">
     <div class="container-custom">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {enterpriseMetrics.map((item, index) => (
-          <div class={`p-7 rounded-2xl bg-gradient-to-b from-white to-slate-50 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-primary-300 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 tilt-card reveal stagger-${index + 1}`}>
-            <div class="text-xs font-bold tracking-wider uppercase text-primary-600 mb-2">{item.highlight}</div>
-            <div class="text-4xl sm:text-5xl font-black text-gray-900 tracking-tight mb-2" data-counter={item.counter}>
-              {item.value}
-            </div>
-            <div class="text-base font-bold text-gray-800 mb-1">{item.label}</div>
-            <p class="text-sm text-gray-500 leading-relaxed">{item.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+      <div class="ab-who-grid">
+        <div>
+          <h2>Who we are</h2>
+          <p>We're a growing engineering studio from Hyderabad with a product-first mindset. We develop our own products and partner with businesses to build reliable, maintainable software across web, mobile and desktop platforms.</p>
+        </div>
 
-  <!-- ========================================
-       CORE CAPABILITIES / MNC PILLARS
-       ======================================== -->
-  <section id="about-pillars" class="section-surface section-surface-glow section-spotlight section-padding">
-    <canvas class="section-neural-canvas opacity-30" data-network-canvas data-particle-count="32"></canvas>
-    <div class="container-custom relative z-10">
-      <div class="max-w-3xl mb-16 reveal">
-        <span class="section-eyebrow">Enterprise Capabilities</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3 mb-4 leading-tight">
-          Engineered for Performance, Resilience & Scalability
-        </h2>
-        <p class="text-lg text-gray-600 leading-relaxed">
-          We do not deliver superficial code or fragile templates. Our engineering pods design resilient systems engineered to withstand exponential transaction growth and stringent enterprise security audits.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {pillars.map((pillar, idx) => (
-          <div class={`p-8 rounded-3xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-primary-400 transition-all duration-300 group tilt-card reveal stagger-${idx + 1}`}>
-            <div class="flex items-start justify-between gap-4 mb-6">
-              <div class="w-14 h-14 rounded-2xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600 group-hover:scale-110 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300 shadow-sm" set:html={pillar.iconSvg}></div>
-              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                {pillar.badge}
-              </span>
-            </div>
-
-            <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">
-              {pillar.title}
-            </h3>
-            <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
-              {pillar.description}
-            </p>
-
-            <div class="pt-6 border-t border-slate-100">
-              <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Core Technical Capabilities</div>
-              <ul class="space-y-2.5">
-                {pillar.capabilities.map((cap) => (
-                  <li class="flex items-center gap-2.5 text-sm text-gray-700 font-medium">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary-600"></span>
-                    {cap}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================
-       GOVERNANCE & DELIVERY FRAMEWORK
-       ======================================== -->
-  <section id="about-governance" class="section-surface section-surface-mist section-spotlight section-padding">
-    <canvas class="section-neural-canvas opacity-25" data-network-canvas data-particle-count="28"></canvas>
-    <div class="container-custom relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="section-eyebrow">Delivery Governance</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3 mb-4">
-          A Predictable, Risk-Engineered Delivery Operating Model
-        </h2>
-        <p class="text-lg text-gray-600">
-          How enterprise organizations scale software without surprises. Every engagement follows structured milestones, transparent telemetry, and verified automated checks.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {governancePhases.map((phase, i) => (
-          <div class={`p-7 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-primary-300 transition-all duration-300 hover:-translate-y-1 reveal stagger-${i + 1}`}>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-2xl font-black text-primary-600 font-mono">{phase.phase}</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary-50 text-primary-700 border border-primary-100">{phase.focus}</span>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">{phase.name}</h3>
-            <p class="text-sm text-gray-600 leading-relaxed mb-4">{phase.description}</p>
-            <div class="pt-4 border-t border-slate-100 text-xs text-gray-500 font-medium">
-              <strong class="text-gray-800">Outcome:</strong> {phase.deliverable}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================
-       VALUES: ENTERPRISE STEWARDSHIP (DARK SECTION)
-       ======================================== -->
-  <section id="about-values" class="section-surface section-surface-dark section-spotlight section-padding">
-    <canvas class="section-neural-canvas opacity-35" data-network-canvas data-particle-count="36"></canvas>
-    <div class="section-orb top-0 left-8 w-80 h-80 bg-cyan-400/20"></div>
-    <div class="section-orb bottom-0 right-12 w-96 h-96 bg-indigo-500/20"></div>
-    <div class="container-custom relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-900/30 border border-cyan-500/30">
-          ✦ Core Operating Values
-        </span>
-        <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 mb-4">
-          What Sets Our Engineering Apart
-        </h2>
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-          The foundational principles that govern every pull request, architectural decision record, and client partnership.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {values.map((value, i) => (
-          <div class={`group p-8 rounded-2xl border border-white/10 hover:border-cyan-400/40 bg-white/[0.05] hover:bg-white/[0.09] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 reveal stagger-${i + 1}`}>
-            <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center bg-cyan-500/10 border border-cyan-400/20 group-hover:scale-110 group-hover:border-cyan-400/50 transition-all duration-300" set:html={value.icon}></div>
-            <h3 class="text-xl font-bold text-white mb-2.5">{value.title}</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">{value.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================
-       TECHNOLOGIES & PLATFORMS
-       ======================================== -->
-  <section id="about-tech" class="section-surface section-surface-glow section-spotlight section-padding bg-white relative overflow-hidden">
-    <canvas class="section-neural-canvas opacity-30" data-network-canvas data-particle-count="36"></canvas>
-    <div class="absolute inset-0" aria-hidden="true">
-      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl bg-gradient-to-br from-primary-100/70 to-accent-100/60"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full blur-3xl bg-gradient-to-tr from-amber-100/60 to-rose-100/60"></div>
-    </div>
-    <div class="container-custom relative z-10">
-      <div class="text-center mb-14 reveal">
-        <span class="section-eyebrow">Technology Portfolio</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3 mb-4">
-          World-Class Stacks for Scaled Systems
-        </h2>
-        <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-          We leverage modern, type-safe, and high-performance stacks selected for velocity, production resilience, and ecosystem longevity.
-        </p>
-      </div>
-
-      <div class="tech-icon-wall reveal" role="list" aria-label="Technology icons">
-        {technologies.map((tech) => (
-          <button class="tech-icon-item group" type="button" role="listitem" aria-label={`${tech.name} - ${tech.category}`}>
-            <span class="tech-icon-badge">
-              <img
-                src={tech.icon}
-                alt={tech.name}
-                class="tech-icon-img"
-                loading="lazy"
-                width="28"
-                height="28"
-                onerror={`this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 28 28\\'%3E%3Ccircle cx=\\'14\\' cy=\\'14\\' r=\\'12\\' fill=\\'%236366f1\\' opacity=\\'0.15\\'/%3E%3Ctext x=\\'14\\' y=\\'18\\' font-family=\\'system-ui\\' font-size=\\'10\\' font-weight=\\'bold\\' fill=\\'%234f46e5\\' text-anchor=\\'middle\\'%3E${encodeURIComponent(tech.name.substring(0, 2))}%3C/text%3E%3C/svg%3E'`}
-              />
+        <div class="ab-mv-grid">
+          <div class="ab-mv-card">
+            <span class="ab-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
             </span>
-            <span class="tech-icon-name">{tech.name}</span>
-            <span class="tech-icon-tooltip">{tech.name} · {tech.category}</span>
+            <div>
+              <h3>Our mission</h3>
+              <p>Build useful, reliable and scalable digital products through thoughtful engineering and close collaboration.</p>
+            </div>
+          </div>
+
+          <div class="ab-mv-card">
+            <span class="ab-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <div>
+              <h3>Our vision</h3>
+              <p>Be a trusted engineering partner for businesses and education teams looking to turn ideas into lasting technology.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ab-fact-strip">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Hyderabad, India</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+          <span>Web, mobile &amp; desktop</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          <span>{projects.length} completed projects</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE CAPABILITIES (Matches Screenshot #3) -->
+  <section class="ab-section ab-capabilities">
+    <div class="container-custom">
+      <div class="ab-head">
+        <h2>Engineering expertise, built around your needs.</h2>
+        <p>Select a capability to explore what we build and how we support your team.</p>
+      </div>
+
+      <div class="ab-cap-tabs" role="tablist" aria-label="Engineering capabilities">
+        {capabilities.map((cap, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="ab-cap-tab"
+            data-cap-tab={i}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={cap.icon}></svg>
+            <span>{cap.tab}</span>
+            <span class="ab-chev" aria-hidden="true">›</span>
           </button>
         ))}
       </div>
+
+      <div class="ab-cap-panels">
+        {capabilities.map((cap, i) => (
+          <div class="ab-cap-panel" data-cap-panel={i} hidden={i !== 0}>
+            <span class="ab-cap-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={cap.icon}></svg>
+            </span>
+            <h3>{cap.title}</h3>
+            <p>{cap.summary}</p>
+            <ul class="ab-check-list">
+              {cap.items.map((item) => (
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="ab-cap-foot">
+              <div class="ab-tag-row">
+                {cap.tags.map((tag) => <span>{tag}</span>)}
+              </div>
+              <a href={`/services#${cap.id === 'cloud' ? 'backend' : cap.id}`} class="ab-link">Explore services →</a>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- ========================================
-       ENTERPRISE CTA
-       ======================================== -->
-  <section id="about-cta" class="py-24 sm:py-32 bg-slate-900 text-white relative overflow-hidden">
-    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-600/25 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none"></div>
-    <div class="absolute inset-0 grid-pattern opacity-10 pointer-events-none"></div>
+  <!-- PRODUCT EXPERIENCE -->
+  <section class="ab-section ab-products">
+    <div class="container-custom">
+      <div class="ab-products-grid">
+        <div class="ab-products-copy">
+          <h2>From ideas to working products</h2>
+          <p>A glimpse of real products we've designed, built and continue to improve.</p>
+          <a href="/work" class="ab-link">Explore all work →</a>
+        </div>
 
-    <div class="container-custom relative z-10 text-center max-w-4xl mx-auto reveal">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-6">
-        ✦ Partner With TechMigos
-      </span>
-      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
-        Ready to Architect Your Next <br class="hidden sm:inline" />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-teal-300">
-          Commercial Breakthrough
-        </span>?
-      </h2>
-      <p class="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-        Speak directly with our technical principals. We assess feasibility, draft architecture blueprints, and plan rapid production roadmaps tailored to your commercial objectives.
-      </p>
+        <div class="ab-product-row">
+          {featuredProducts.map((project) => (
+            <a href={project.href || `/work/${project.slug}`} class="ab-product-card">
+              <div class="ab-product-media">
+                <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+              </div>
+              <strong>{project.title}</strong>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-        <a href="/contact" class="btn-primary text-base px-8 py-4 rounded-xl shine-hover shadow-xl shadow-blue-500/30 font-semibold">
-          Schedule Architecture Consultation <span class="ml-2">→</span>
-        </a>
-        <a href="/careers" class="btn-ghost text-base px-8 py-4 rounded-xl text-white border-slate-700 hover:bg-slate-800 hover:border-slate-500 font-semibold">
-          Explore Engineering Careers
-        </a>
+  <!-- 4. INTERACTIVE DELIVERY PROCESS (Matches Screenshot #4) -->
+  <section class="ab-section ab-delivery">
+    <div class="container-custom">
+      <h2>A clear path from idea to launch.</h2>
+
+      <div class="ab-stage-tabs" role="tablist" aria-label="Delivery stages">
+        {stages.map((stage, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="ab-stage-tab"
+            data-stage-tab={i}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            <span class="ab-stage-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={stage.icon}></svg>
+            </span>
+            <span>{stage.tab}</span>
+          </button>
+        ))}
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 pt-8 border-t border-slate-800 text-slate-400 text-xs sm:text-sm font-medium">
-        <span class="flex items-center gap-2">
-          <span class="text-emerald-400 font-bold">✓</span> Direct Principal Architect Access
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="text-blue-400 font-bold">✓</span> Mutual NDA & IP Security Protected
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="text-cyan-400 font-bold">✓</span> Actionable Technical Scope in 5 Days
-        </span>
+      <div class="ab-stage-panels">
+        {stages.map((stage, i) => (
+          <div class="ab-stage-card" data-stage-panel={i} hidden={i !== 0}>
+            <span class="ab-stage-num">Stage {stage.num}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.summary}</p>
+            <h4>Project deliverables</h4>
+            <ul class="ab-check-list">
+              {stage.deliverables.map((d) => (
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
+    </div>
+  </section>
+
+  <!-- 5. OUR VALUES (Matches Screenshot #5) -->
+  <section class="ab-section ab-values">
+    <div class="container-custom">
+      <div class="ab-values-layout">
+        <div class="ab-values-intro">
+          <h2>What we believe in</h2>
+          <p>The principles that guide how we build products, work with clients and grow as a team.</p>
+        </div>
+
+        <div class="ab-values-grid">
+          {values.map((v) => (
+            <div class="ab-value-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={v.icon}></svg>
+              <h3>{v.title}</h3>
+              <p>{v.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY STACK EXPLORER -->
+  <section class="ab-section ab-tech">
+    <div class="container-custom">
+      <div class="ab-tech-head">
+        <div>
+          <h2>Technology we work with</h2>
+          <p>A modern, practical stack for building reliable and scalable products.</p>
+        </div>
+        <div class="ab-tech-tabs" role="tablist" aria-label="Filter technologies">
+          {techCategories.map((cat, i) => (
+            <button
+              type="button"
+              class:list={['ab-tech-tab', { active: i === 0 }]}
+              data-tech-tab={cat}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ab-tech-grid" id="about-tech-grid">
+        {techStack.map((tech) => (
+          <div class="ab-tech-tile" data-tech-cat={tech.cat} hidden={tech.cat !== techCategories[0]}>
+            <span class="ab-tech-abbr">{tech.abbr}</span>
+            <strong>{tech.name}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="ab-cta-band">
+    <div class="container-custom ab-cta-row">
+      <div>
+        <h2>Let's build something meaningful.</h2>
+        <p>Partner with TechMigos to turn your idea into a practical, high-quality product.</p>
+      </div>
+      <a href="/contact" class="ab-btn-primary">Discuss your project <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .tech-icon-wall {
-    position: relative;
-    max-width: 980px;
-    margin-inline: auto;
+  .ab-kicker {
+    display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #059669; margin-bottom: 0.65rem;
   }
-
-  .tech-icon-item {
-    background: rgba(255, 255, 255, 0.58);
-    border-radius: 20px;
-    padding: 16px 12px 14px;
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-    backdrop-filter: blur(10px);
+  .ab-section { padding-block: clamp(2.4rem, 4.2vw, 3.6rem); }
+  .ab-section h2 {
+    margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800;
+    letter-spacing: -0.03em; color: #0f2e26; line-height: 1.1;
   }
+  .ab-link { font-size: 0.88rem; font-weight: 700; color: #059669; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .ab-link:hover { text-decoration: underline; text-underline-offset: 0.22em; }
 
-  .tech-icon-item:hover,
-  .tech-icon-item:focus-visible {
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
-    border-color: rgba(37, 99, 235, 0.22);
+  .ab-btn-primary {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.68rem 1.35rem;
+    border-radius: 0.65rem; background: #059669; color: #ffffff; font-size: 0.9rem; font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .ab-btn-primary:hover { background: #047857; transform: translateY(-1px); }
+  .ab-btn-secondary {
+    display: inline-flex; align-items: center; padding: 0.68rem 1.25rem;
+    border-radius: 0.65rem; background: #ffffff; border: 1px solid #cbece0; color: #0f2e26;
+    font-size: 0.9rem; font-weight: 700; transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .ab-btn-secondary:hover { border-color: #059669; color: #059669; }
+
+  /* 1. HERO */
+  .ab-hero {
+    padding: clamp(5.4rem, 6.8vw, 6.2rem) 0 clamp(2rem, 3.2vw, 2.8rem);
+    background: linear-gradient(155deg, #f2fbf7 0%, #e6f7ef 100%);
+    border-bottom: 1px solid #d1eee2;
+  }
+  .ab-hero-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.8rem, 4vw, 3.2rem); align-items: center; }
+  .ab-hero h1 { margin: 0; font-size: clamp(2.2rem, 4.4vw, 3.55rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; color: #0f2e26; }
+  .ab-hero-copy p { margin: 0.9rem 0 1.4rem; font-size: 1.02rem; line-height: 1.58; color: #436b60; max-width: 40ch; }
+  .ab-hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .ab-hero-card {
+    border-radius: 1.2rem; overflow: hidden; background: #ffffff; border: 1px solid #cbece0;
+    box-shadow: 0 22px 46px -28px rgba(15, 46, 38, 0.28); aspect-ratio: 16 / 10;
+  }
+  .ab-hero-card img { width: 100%; height: 100%; object-fit: contain; display: block; background: #f2fbf7; }
+
+  /* 2. WHO WE ARE */
+  .ab-who { background: #ffffff; border-bottom: 1px solid #e1f4ec; }
+  .ab-who-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr); gap: clamp(1.6rem, 3.5vw, 3rem); align-items: start; }
+  .ab-who-grid > div > p { margin: 0.75rem 0 0; font-size: 0.95rem; line-height: 1.62; color: #436b60; max-width: 44ch; }
+  .ab-mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .ab-mv-card {
+    display: flex; gap: 0.85rem; padding: 1.15rem; border-radius: 1rem;
+    background: #f2fbf7; border: 1px solid #d5f0e5;
+  }
+  .ab-icon-box {
+    width: 2.3rem; height: 2.3rem; border-radius: 0.65rem; background: #dcf5ea; color: #059669;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .ab-icon-box svg { width: 1.15rem; height: 1.15rem; }
+  .ab-mv-card h3 { margin: 0; font-size: 1rem; font-weight: 800; color: #0f2e26; }
+  .ab-mv-card p { margin: 0.3rem 0 0; font-size: 0.85rem; line-height: 1.5; color: #436b60; }
+
+  .ab-fact-strip {
+    margin-top: 1.6rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 0.9rem; border: 1px solid #d5f0e5; background: #f8fcfa; overflow: hidden;
+  }
+  .ab-fact-strip > div {
+    display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+    padding: 0.85rem 1rem; font-size: 0.88rem; font-weight: 700; color: #0f2e26;
+  }
+  .ab-fact-strip > div + div { border-left: 1px solid #d5f0e5; }
+  .ab-fact-strip svg { width: 1.1rem; height: 1.1rem; color: #059669; }
+
+  /* 3. INTERACTIVE CAPABILITIES (Screenshot #3) */
+  .ab-capabilities { background: #f8fcfa; border-bottom: 1px solid #e1f4ec; }
+  .ab-head p { margin: 0.5rem 0 0; color: #436b60; font-size: 0.96rem; }
+  .ab-cap-tabs { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .ab-cap-tab {
+    display: flex; align-items: center; gap: 0.7rem; padding: 0.9rem 1.1rem;
+    border-radius: 0.85rem; border: 1px solid #d5f0e5; background: #ffffff;
+    color: #0f2e26; font-size: 0.94rem; font-weight: 700; cursor: pointer; text-align: left;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .ab-cap-tab svg { width: 1.15rem; height: 1.15rem; color: #059669; flex-shrink: 0; }
+  .ab-cap-tab .ab-chev { margin-left: auto; color: #059669; font-size: 1.2rem; }
+  .ab-cap-tab[aria-selected="true"] { background: #e3f8ef; border-color: #10b981; color: #047857; }
+  .ab-cap-panel {
+    margin-top: 1.1rem; padding: clamp(1.3rem, 2.8vw, 2rem); border-radius: 1.1rem;
+    background: #ffffff; border: 1px solid #cbece0; box-shadow: 0 16px 36px -26px rgba(15, 46, 38, 0.22);
+  }
+  .ab-cap-panel[hidden] { display: none !important; }
+  .ab-cap-icon { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; background: #e3f8ef; color: #059669; margin-bottom: 0.8rem; }
+  .ab-cap-icon svg { width: 1.25rem; height: 1.25rem; }
+  .ab-cap-panel h3 { margin: 0; font-size: 1.4rem; font-weight: 800; color: #0f2e26; }
+  .ab-cap-panel > p { margin: 0.45rem 0 1rem; color: #436b60; font-size: 0.95rem; max-width: 56ch; }
+  .ab-check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+  .ab-check-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: #0f2e26; font-weight: 600; }
+  .ab-check-list svg { width: 1.1rem; height: 1.1rem; color: #059669; flex-shrink: 0; }
+  .ab-cap-foot {
+    margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e1f4ec;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem;
+  }
+  .ab-tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .ab-tag-row span { padding: 0.25rem 0.7rem; border-radius: 999px; background: #e3f8ef; color: #047857; font-size: 0.78rem; font-weight: 700; }
+
+  /* PRODUCT EXPERIENCE */
+  .ab-products { background: #ffffff; border-bottom: 1px solid #e1f4ec; }
+  .ab-products-grid { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: center; }
+  .ab-products-copy p { margin: 0.6rem 0 1rem; color: #436b60; font-size: 0.94rem; line-height: 1.55; }
+  .ab-product-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+  .ab-product-card { display: grid; gap: 0.45rem; }
+  .ab-product-media {
+    aspect-ratio: 16 / 10; border-radius: 0.8rem; overflow: hidden;
+    background: #f2fbf7; border: 1px solid #d5f0e5; transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .ab-product-card:hover .ab-product-media { border-color: #10b981; transform: translateY(-2px); }
+  .ab-product-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ab-product-card strong { font-size: 0.88rem; font-weight: 800; color: #0f2e26; }
+
+  /* 4. INTERACTIVE DELIVERY PROCESS (Screenshot #4) */
+  .ab-delivery { background: #0f2e26; color: #ecfdf5; }
+  .ab-delivery h2 { color: #ffffff; margin-bottom: 1.6rem; }
+  .ab-stage-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
+  .ab-stage-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
+    padding: 0.6rem 0.5rem 0.9rem; background: transparent; border: 0;
+    border-bottom: 3px solid rgba(110, 231, 183, 0.22); color: #b9ded0;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .ab-stage-icon {
+    width: 2.9rem; height: 2.9rem; border-radius: 0.8rem;
+    background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+    display: grid; place-items: center; transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .ab-stage-icon svg { width: 1.3rem; height: 1.3rem; }
+  .ab-stage-tab[aria-selected="true"] { color: #ffffff; border-bottom-color: #10b981; }
+  .ab-stage-tab[aria-selected="true"] .ab-stage-icon { background: #e3f8ef; color: #059669; }
+  .ab-stage-card {
+    margin-top: 1.3rem; border-radius: 1.15rem; background: #f4fbf8; color: #0f2e26;
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+  }
+  .ab-stage-card[hidden] { display: none !important; }
+  .ab-stage-num { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #059669; }
+  .ab-stage-card h3 { margin: 0.35rem 0 0; font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 800; color: #0f2e26; }
+  .ab-stage-card > p { margin: 0.5rem 0 1.1rem; color: #436b60; font-size: 0.95rem; max-width: 58ch; }
+  .ab-stage-card h4 { margin: 0 0 0.7rem; font-size: 0.95rem; font-weight: 800; color: #0f2e26; }
+
+  /* 5. OUR VALUES (Screenshot #5) */
+  .ab-values { background: #ffffff; border-bottom: 1px solid #e1f4ec; }
+  .ab-values-layout { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(1.6rem, 3.5vw, 3rem); align-items: start; }
+  .ab-values-intro p { margin: 0.65rem 0 0; color: #436b60; font-size: 0.94rem; line-height: 1.55; }
+  .ab-values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .ab-value-card {
+    padding: 1.15rem 1.25rem; border-radius: 0.95rem;
+    background: #f2fbf7; border: 1px solid #dcf3ea;
+  }
+  .ab-value-card svg { width: 1.25rem; height: 1.25rem; color: #059669; margin-bottom: 0.55rem; }
+  .ab-value-card h3 { margin: 0; font-size: 1.02rem; font-weight: 800; color: #0f2e26; }
+  .ab-value-card p { margin: 0.25rem 0 0; font-size: 0.86rem; color: #436b60; line-height: 1.48; }
+
+  /* TECHNOLOGY STACK */
+  .ab-tech { background: #f2fbf7; border-bottom: 1px solid #d5f0e5; }
+  .ab-tech-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+  .ab-tech-head p { margin: 0.4rem 0 0; color: #436b60; font-size: 0.94rem; }
+  .ab-tech-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ab-tech-tab {
+    padding: 0.42rem 0.95rem; border-radius: 999px; border: 1px solid #cbece0;
+    background: #ffffff; color: #0f2e26; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .ab-tech-tab.active { background: #059669; border-color: #059669; color: #ffffff; }
+  .ab-tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.8rem; }
+  .ab-tech-tile {
+    padding: 1rem; border-radius: 0.9rem; background: #ffffff; border: 1px solid #d5f0e5;
+    display: grid; place-items: center; gap: 0.4rem; text-align: center;
+  }
+  .ab-tech-tile[hidden] { display: none !important; }
+  .ab-tech-abbr {
+    width: 2.3rem; height: 2.3rem; border-radius: 0.65rem; background: #e3f8ef; color: #059669;
+    font-size: 0.82rem; font-weight: 800; display: grid; place-items: center; font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+  .ab-tech-tile strong { font-size: 0.88rem; color: #0f2e26; }
+
+  /* CTA BAND */
+  .ab-cta-band { padding-block: clamp(2rem, 3.4vw, 2.8rem); background: #e5f7ef; }
+  .ab-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+  .ab-cta-row h2 { margin: 0; font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 800; color: #0f2e26; }
+  .ab-cta-row p { margin: 0.25rem 0 0; color: #436b60; font-size: 0.94rem; }
+
+  @media (max-width: 900px) {
+    .ab-hero-grid, .ab-who-grid, .ab-products-grid, .ab-values-layout { grid-template-columns: 1fr; }
+    .ab-mv-grid, .ab-cap-tabs, .ab-values-grid { grid-template-columns: 1fr; }
+    .ab-stage-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .ab-fact-strip, .ab-product-row { grid-template-columns: 1fr; }
+    .ab-fact-strip > div + div { border-left: 0; border-top: 1px solid #d5f0e5; }
   }
 </style>
 
 <script>
-  const initAbout = () => {
-    const aboutReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const aboutFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    if (!aboutReducedMotion) {
-      document.querySelectorAll('.section-spotlight').forEach((section) => {
-        if (!(section instanceof HTMLElement)) return;
-        if (!aboutFinePointer) return;
-        section.classList.add('is-interactive');
-        section.addEventListener('pointermove', (event) => {
-          const pointerEvent = event as PointerEvent;
-          const rect = section.getBoundingClientRect();
-          section.style.setProperty('--spotlight-x', `${((pointerEvent.clientX - rect.left) / rect.width) * 100}%`);
-          section.style.setProperty('--spotlight-y', `${((pointerEvent.clientY - rect.top) / rect.height) * 100}%`);
-        }, { passive: true });
+  function initAboutInteractive() {
+    // Interactive Capabilities (#3)
+    const capTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-cap-tab]')];
+    const capPanels = [...document.querySelectorAll<HTMLElement>('[data-cap-panel]')];
+    capTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = tab.dataset.capTab;
+        capTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        capPanels.forEach((p) => { p.hidden = p.dataset.capPanel !== idx; });
       });
+    });
 
-      document.querySelectorAll('[data-network-canvas]').forEach((canvasEl) => {
-        if (!(canvasEl instanceof HTMLCanvasElement)) return;
-        const section = canvasEl.closest('section');
-        const context = canvasEl.getContext('2d');
-        if (!(section instanceof HTMLElement) || !context) return;
-        const networkCanvas = canvasEl as HTMLCanvasElement;
-        const canvasSection = section;
-        const canvasContext = context;
-
-        const particleCount = Number(canvasEl.dataset.particleCount || 30);
-        const particles = Array.from({ length: particleCount }, () => ({
-          x: 0,
-          y: 0,
-          vx: (Math.random() - 0.5) * 0.28,
-          vy: (Math.random() - 0.5) * 0.28,
-          r: Math.random() * 1.8 + 0.9,
-        }));
-
-        let width = 0;
-        let height = 0;
-
-        function resizeCanvas() {
-          width = networkCanvas.width = canvasSection.clientWidth;
-          height = networkCanvas.height = canvasSection.clientHeight;
-          particles.forEach((particle) => {
-            if (!particle.x || particle.x > width) particle.x = Math.random() * width;
-            if (!particle.y || particle.y > height) particle.y = Math.random() * height;
-          });
-        }
-
-        function drawCanvas() {
-          canvasContext.clearRect(0, 0, width, height);
-          canvasContext.fillStyle = canvasSection.id === 'about-values' ? 'rgba(125, 211, 252, 0.40)' : 'rgba(13, 148, 136, 0.28)';
-          canvasContext.strokeStyle = canvasSection.id === 'about-values' ? 'rgba(255, 255, 255, 0.11)' : 'rgba(37, 99, 235, 0.07)';
-
-          for (let i = 0; i < particles.length; i++) {
-            const particle = particles[i];
-            if (!particle) continue;
-            particle.x += particle.vx;
-            particle.y += particle.vy;
-
-            if (particle.x < 0 || particle.x > width) particle.vx *= -1;
-            if (particle.y < 0 || particle.y > height) particle.y *= -1;
-            particle.x = Math.max(0, Math.min(width, particle.x));
-            particle.y = Math.max(0, Math.min(height, particle.y));
-
-            canvasContext.beginPath();
-            canvasContext.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
-            canvasContext.fill();
-
-            for (let j = i + 1; j < particles.length; j++) {
-              const particleB = particles[j];
-              if (!particleB) continue;
-              const dx = particle.x - particleB.x;
-              const dy = particle.y - particleB.y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < 118) {
-                canvasContext.beginPath();
-                canvasContext.lineWidth = (1 - dist / 118) * 0.75;
-                canvasContext.moveTo(particle.x, particle.y);
-                canvasContext.lineTo(particleB.x, particleB.y);
-                canvasContext.stroke();
-              }
-            }
-          }
-
-          requestAnimationFrame(drawCanvas);
-        }
-
-        resizeCanvas();
-        drawCanvas();
-        window.addEventListener('resize', resizeCanvas, { passive: true });
+    // Interactive Delivery Process (#4)
+    const stageTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-stage-tab]')];
+    const stagePanels = [...document.querySelectorAll<HTMLElement>('[data-stage-panel]')];
+    stageTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = tab.dataset.stageTab;
+        stageTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        stagePanels.forEach((p) => { p.hidden = p.dataset.stagePanel !== idx; });
       });
-    }
-  };
-  initAbout();
-  document.addEventListener('astro:page-load', initAbout);
+    });
+
+    // Interactive Technology Stack Explorer
+    const techTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tech-tab]')];
+    const techTiles = [...document.querySelectorAll<HTMLElement>('[data-tech-cat]')];
+    techTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.dataset.techTab;
+        techTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-pressed', String(active));
+        });
+        techTiles.forEach((tile) => { tile.hidden = tile.dataset.techCat !== cat; });
+      });
+    });
+  }
+
+  initAboutInteractive();
+  document.addEventListener('astro:page-load', initAboutInteractive);
 </script>

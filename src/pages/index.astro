@@ -11,72 +11,73 @@ const selectedWork = ['focus-today', 'notiva', 'spendscanr'].flatMap((slug) =>
 );
 
 const phases = [
-  { label: 'Start', lines: ['Give your next', 'idea room to grow.'], title: 'Start with an idea', copy: 'Define the smallest release that makes the idea useful.' },
-  { label: 'Improve', lines: ['Make the familiar', 'work better.'], title: 'Improve what exists', copy: 'Find the friction in a real workflow and test the change.' },
-  { label: 'Expand', lines: ['Build for what', 'comes next.'], title: 'Expand a product', copy: 'Support new users, devices, and integrations as the product grows.' },
+  { label: 'Start', lines: ['Give your next', 'idea room to grow.'], copy: 'Define the smallest release that makes the idea useful.' },
+  { label: 'Improve', lines: ['Make the familiar', 'work better.'], copy: 'Find the friction in a real workflow and test the change.' },
+  { label: 'Expand', lines: ['Build for what', 'comes next.'], copy: 'Support new users, devices, and integrations as the product grows.' },
 ];
 
-const branches = Array.from({ length: 48 }, (_, index) => {
-  const angle = index * Math.PI / 24;
-  const variation = Math.sin(index * 2.41);
-  const color = ['#176bc2', '#dc4830', '#247b31', '#5143c8', '#a05e04', '#176bc2'][index % 6];
-  const forms = [
-    { width: 287, height: 145, twist: .63, spin: 0 },
-    { width: 245, height: 154, twist: -.73, spin: -.17 },
-    { width: 362, height: 154, twist: 1.07, spin: .26 },
-  ].map(({ width, height, twist, spin }) => {
-    const x = Math.round(500 + Math.cos(angle + spin) * (width + variation * 21));
-    const y = Math.round(194 + Math.sin(angle + spin) * (height + variation * 14));
-    const controlX = Math.round(500 + Math.cos(angle + twist + spin) * (width + 43));
-    const controlY = Math.round(194 + Math.sin(angle + twist + spin) * (height + 10));
-    return { x, y, path: 'M500 194 Q' + controlX + ' ' + controlY + ' ' + x + ' ' + y };
-  });
-  return { forms, color, radius: index % 7 === 0 ? 4.8 : 2.6 };
-});
-
-const services = [
-  { id: 'web', name: 'Enterprise Web Platforms', detail: 'High-concurrency web applications, cloud portals, and resilient systems engineered for sub-second performance.', color: 'blue' },
-  { id: 'mobile', name: 'Mobile Engineering', detail: 'Native iOS & Android and cross-platform ecosystems designed for fluid 60fps interaction and secure synchronization.', color: 'orange' },
-  { id: 'desktop', name: 'Desktop & Cloud Systems', detail: 'Mission-critical software for Windows, macOS, and Linux that integrates seamlessly with enterprise workflows.', color: 'green' },
+const quickBar = [
+  { label: 'Web Development', href: '/services#web', icon: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>' },
+  { label: 'Mobile Apps', href: '/services#mobile', icon: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/>' },
+  { label: 'Desktop Software', href: '/services#desktop', icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>' },
 ];
 
-const chapters = [
-  { title: 'Strategic Discovery & Threat Modeling', detail: 'Deconstruct business requirements, identify architectural edge cases, and align on clear measurable success criteria.' },
-  { title: 'Thin-Slice Prototyping & Validation', detail: 'Deploy interactive, testable prototypes to validate user flows and system throughput before full-scale build.' },
-  { title: 'Resilient Engineering & Continuous Telemetry', detail: 'Ship modular, well-tested code in rapid bi-weekly sprints, continuously instrumented for performance and security.' },
+const shortTaglines: Record<string, string> = {
+  'focus-today': 'Daily focus & planning app',
+  'notiva': 'Voice notes & transcription',
+  'spendscanr': 'Smart expense tracking',
+};
+
+const serviceCards = [
+  {
+    id: 'web',
+    title: 'Web platforms',
+    detail: 'Modern, secure and scalable web applications that solve real business problems.',
+    cta: 'Explore service',
+    kind: 'web',
+  },
+  {
+    id: 'mobile',
+    title: 'Mobile applications',
+    detail: 'Intuitive, high-performance mobile apps for iOS and Android that keep users engaged.',
+    cta: 'Explore service',
+    kind: 'mobile',
+  },
+  {
+    id: 'desktop',
+    title: 'Desktop software',
+    detail: 'Reliable, efficient desktop applications for business, operations and specialized workflows.',
+    cta: 'Explore service',
+    kind: 'desktop',
+  },
 ];
 
-const motes = Array.from({ length: 23 }, (_, index) => ({
-  x: 27 + (index * 137) % 1346,
-  y: 29 + (index * 107) % 802,
-  radius: index % 5 === 0 ? 3.6 : 1.6,
-}));
+const secondaryServices = [
+  { label: 'Backend & APIs', href: '/services#backend', icon: '<path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/>' },
+  { label: 'QA & testing', href: '/services#qa', icon: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>' },
+  { label: 'AI integration', href: '/services#ai', icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>' },
+  { label: 'Technology consulting', href: '/services#consulting', icon: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>' },
+];
+
+const processSteps = [
+  { num: '01', title: 'Discover', detail: 'Define the problem, scope and success criteria.', icon: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>' },
+  { num: '02', title: 'Design', detail: 'Review a prototype and agree on the experience.', icon: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>' },
+  { num: '03', title: 'Build & test', detail: 'Deliver working increments with regular demos.', icon: '<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>' },
+  { num: '04', title: 'Launch & support', detail: 'Deploy, hand over and plan ongoing care.', icon: '<path d="M5 13l4 4L19 7"/>' },
+];
 ---
 
 <BaseLayout title="Home" description="TechMigos is a software development company in Hyderabad. We design and build websites, Android and iOS apps, and desktop software for businesses." ogImage="/images/og/signal-garden.png">
   <div class="signal-home" data-signal-home>
+
+    <!-- 1. HERO -->
     <section class="signal-hero" data-signal-hero aria-labelledby="signal-title">
       <div class="signal-atmosphere" aria-hidden="true" data-signal-atmosphere>
-        <div class="signal-halo signal-halo-blue" data-signal-halo></div>
-        <div class="signal-halo signal-halo-rose" data-signal-halo></div>
-        <svg class="signal-field" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="signal-field-ink">
-              <stop offset="0" stop-color="#7162d0" stop-opacity="0" />
-              <stop offset=".62" stop-color="#7162d0" stop-opacity=".33" />
-              <stop offset="1" stop-color="#2687b4" stop-opacity=".06" />
-            </linearGradient>
-          </defs>
-          <g fill="none" stroke="url(#signal-field-ink)">
-            {Array.from({ length: 10 }, (_, i) => (
-              <path d={`M${610 - i * 42} 840 C${865 - i * 25} ${660 - i * 26} ${690 + i * 37} ${540 + i * 10} ${1470 + i * 15} ${240 - i * 20}`} />
-            ))}
-          </g>
-        </svg>
-        <svg viewBox="0 0 1400 850" preserveAspectRatio="xMidYMid slice" class="signal-motes">
-          {motes.map(({ x, y, radius }) => <circle cx={x} cy={y} r={radius} />)}
-        </svg>
+        <div class="signal-halo signal-halo-mint"></div>
+        <div class="signal-halo signal-halo-aqua"></div>
+        <div class="signal-hero-grid"></div>
       </div>
+
       <div class="signal-scene signal-wrap">
         <div class="signal-intro" data-signal-intro>
           <h1 id="signal-title">
@@ -84,44 +85,77 @@ const motes = Array.from({ length: 23 }, (_, index) => ({
             <span class="signal-headlines" aria-hidden="true">
               {phases.map(({ lines }, index) => (
                 <span class="signal-headline" data-signal-headline={index} data-active={index === 0 ? '' : undefined}>
-                  <span class="signal-line">{lines[0]}</span>
-                  <span class="signal-line"><span data-signal-type>{lines[1]}</span></span>
+                  <span class="signal-line"><span data-signal-mask>{lines[0]}</span></span>
+                  <span class="signal-line"><span data-signal-mask>{lines[1]}</span></span>
                 </span>
               ))}
             </span>
           </h1>
           <p>Web, mobile, and desktop development from first release through the next version.</p>
+          <div class="signal-hero-actions">
+            <a class="signal-cta signal-cta-hero" href="/contact" data-signal-magnetic>Start a Project <span aria-hidden="true">↗</span></a>
+            <a class="signal-cta-secondary" href="/work">View Our Work</a>
+          </div>
         </div>
 
         <div class="signal-stage" data-signal-stage>
-          <svg class="signal-flora" viewBox="0 0 1000 388" aria-hidden="true">
-            <ellipse class="signal-orbit" cx="500" cy="194" rx="462" ry="178" />
-            <ellipse class="signal-orbit signal-orbit-inner" cx="500" cy="194" rx="358" ry="148" />
-            <g data-signal-drift>
-              {branches.map(({ forms, color, radius }) => (
-                <g class="signal-branch" data-signal-forms={JSON.stringify(forms)}>
-                  <path d={forms[0].path} stroke={color} pathLength="1" />
-                  <circle cx={forms[0].x} cy={forms[0].y} r={radius} fill={color} />
-                </g>
-              ))}
-            </g>
-            <g class="signal-core">
-              <circle cx="500" cy="194" r="28" />
-              <image href="/icon.png" x="481" y="175" width="38" height="38" />
-            </g>
-          </svg>
+          <div class="signal-shimmer-frame" data-signal-tilt>
+            <div class="signal-shimmer-card">
+              <div class="signal-stage-head">
+                <div class="signal-stage-brand">
+                  <img src="/icon.png" width="24" height="24" alt="" />
+                  <span>Featured Work</span>
+                </div>
+                <div class="signal-showcase-tabs" role="tablist" aria-label="Featured projects">
+                  {selectedWork.map((project, index) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={index === 0 ? 'true' : 'false'}
+                      data-signal-showcase-tab={index}
+                    >
+                      {project.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="signal-showcase-panels">
+                {selectedWork.map((project, index) => (
+                  <a
+                    href={project.href || '/work/' + project.slug}
+                    class="signal-showcase-panel"
+                    data-signal-showcase-panel={index}
+                    hidden={index !== 0}
+                  >
+                    <div class="signal-showcase-media">
+                      <img src={project.image} alt={project.title} loading="eager" decoding="async" />
+                    </div>
+                    <div class="signal-showcase-copy">
+                      <div class="signal-showcase-meta">
+                        <strong>{project.title}</strong>
+                        <span class="signal-showcase-divider" aria-hidden="true">|</span>
+                        <span class="signal-showcase-tag">{shortTaglines[project.slug] || `${project.category} project`}</span>
+                      </div>
+                      <span class="signal-stage-link">Explore case study ↗</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="signal-console">
           <div class="signal-choices" data-signal-choices hidden role="group" aria-label="Explore product stages">
+            <span class="signal-pill-thumb" data-signal-pill-thumb aria-hidden="true"></span>
             {phases.map(({ label }, index) => (
               <button type="button" data-signal-choice={index} aria-pressed={index === 0}>{label}</button>
             ))}
           </div>
           <div class="signal-panels" aria-live="off" aria-atomic="true" data-signal-panels>
-            {phases.map(({ title, copy }, index) => (
+            {phases.map(({ copy }, index) => (
               <div data-signal-panel={index} hidden={index !== 0}>
-                <strong>{title}</strong>
                 <p>{copy}</p>
               </div>
             ))}
@@ -129,51 +163,190 @@ const motes = Array.from({ length: 23 }, (_, index) => ({
         </div>
       </div>
 
-      <div class="signal-hero-foot signal-wrap">
-        <a href="#signal-services" class="signal-down">Explore the studio <span aria-hidden="true">↓</span></a>
+      <div class="signal-wrap signal-quickbar-wrap">
+        <nav class="signal-quickbar" aria-label="Core services">
+          {quickBar.map(({ label, href, icon }) => (
+            <a href={href} class="signal-quickbar-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon}></svg>
+              <span>{label}</span>
+              <span class="signal-quickbar-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
 
+    <!-- 2. SERVICES & CAPABILITIES -->
     <section class="signal-services signal-wrap" id="signal-services" aria-labelledby="signal-services-title">
-      <div class="signal-section-head" data-signal-reveal>
-        <div>
-          <p class="signal-kicker">Enterprise Capabilities</p>
-          <h2 id="signal-services-title">Software for the<br />way modern business works.</h2>
-        </div>
-        <p>TechMigos is a global software engineering studio based in Hyderabad, India. We partner with ambitious enterprises and fast-scaling ventures from architecture discovery to resilient production scale.</p>
+      <div class="signal-section-head-stack" data-signal-reveal>
+        <p class="signal-kicker">Services &amp; Capabilities</p>
+        <h2 id="signal-services-title">Engineering for real business needs.</h2>
+        <p class="signal-section-sub">We build, modernize and support software across platforms.</p>
       </div>
-      <div class="signal-service-list">
-        {services.map(({ id, name, detail, color }) => (
-          <a class:list={['signal-service', 'signal-' + color]} href={'/services#' + id} data-signal-service>
-            <span class="signal-service-dot" aria-hidden="true"></span>
-            <h3>{name}</h3>
-            <p>{detail}</p>
-            <span class="signal-arrow" aria-hidden="true">↗</span>
+
+      <div class="signal-svc-grid">
+        {serviceCards.map((service) => (
+          <a href={'/services#' + service.id} class="signal-svc-card" data-signal-service data-signal-spotlight>
+            <div class="signal-svc-preview" aria-hidden="true">
+              {service.kind === 'web' && (
+                <div class="tm-web">
+                  <div class="tm-web-top">
+                    <span class="tm-dots"><i></i><i></i><i></i></span>
+                    <strong>Workspace</strong>
+                  </div>
+                  <div class="tm-web-body">
+                    <div class="tm-web-nav">
+                      <span class="is-on">Overview</span>
+                      <span>Orders</span>
+                      <span>Customers</span>
+                      <span>Products</span>
+                      <span>Settings</span>
+                    </div>
+                    <div class="tm-web-main">
+                      <div class="tm-web-head"><strong>Store overview</strong><em>Last 30 days</em></div>
+                      <div class="tm-web-kpis">
+                        <div><small>Orders</small><b>248</b><span>+12%</span></div>
+                        <div><small>Revenue</small><b>₹84,250</b><span>+18%</span></div>
+                        <div><small>Customers</small><b>126</b><span>+9%</span></div>
+                      </div>
+                      <svg class="tm-web-chart" viewBox="0 0 180 38" fill="none" preserveAspectRatio="none">
+                        <path d="M0 30 Q22 28 38 22 T78 21 T118 14 T152 16 T180 8 V38 H0 Z" fill="rgba(16,185,129,0.16)" />
+                        <path d="M0 30 Q22 28 38 22 T78 21 T118 14 T152 16 T180 8" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="176" cy="9" r="2.5" fill="#059669" />
+                      </svg>
+                      <div class="tm-web-table">
+                        <div><span>#10427</span><span>Aarav</span><span>₹2,450</span><em class="ok">Done</em></div>
+                        <div><span>#10426</span><span>Isha</span><span>₹1,980</span><em class="warn">Open</em></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {service.kind === 'mobile' && (
+                <div class="tm-mob">
+                  <div class="tm-ph tm-ph-lg">
+                    <div class="tm-ph-head">Good morning</div>
+                    <div class="tm-ring">
+                      <svg viewBox="0 0 56 56">
+                        <circle cx="28" cy="28" r="22" fill="none" stroke="#d1fae5" stroke-width="5" />
+                        <circle cx="28" cy="28" r="22" fill="none" stroke="#059669" stroke-width="5" stroke-dasharray="104 140" stroke-linecap="round" transform="rotate(-90 28 28)" />
+                      </svg>
+                      <div><b>25:00</b><span>Focus</span></div>
+                    </div>
+                    <div class="tm-ph-play">▶</div>
+                    <div class="tm-ph-tasks">
+                      <div><i></i><span>Finish proposal</span></div>
+                      <div><i></i><span>Review feedback</span></div>
+                      <div><em></em><span>Plan next sprint</span></div>
+                    </div>
+                  </div>
+                  <div class="tm-ph tm-ph-sm">
+                    <div class="tm-ph-head">Your progress</div>
+                    <div class="tm-ph-bars">
+                      <i style="height:42%"></i>
+                      <i style="height:64%"></i>
+                      <i style="height:50%"></i>
+                      <i style="height:78%"></i>
+                      <i style="height:90%"></i>
+                      <i style="height:68%"></i>
+                      <i style="height:96%"></i>
+                    </div>
+                    <div class="tm-ph-list">
+                      <div><span>Project work</span><b>25m</b></div>
+                      <div><span>Planning</span><b>25m</b></div>
+                      <div><span>Docs</span><b>50m</b></div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {service.kind === 'desktop' && (
+                <div class="tm-desk">
+                  <div class="tm-desk-nav">
+                    <span class="is-on">Projects</span>
+                    <span>Tasks</span>
+                    <span>Team</span>
+                    <span>Reports</span>
+                    <span>Settings</span>
+                  </div>
+                  <div class="tm-desk-main">
+                    <div class="tm-desk-top">
+                      <strong>Workbench</strong>
+                      <span class="tm-desk-btn">+ New Task</span>
+                    </div>
+                    <div class="tm-desk-grid">
+                      <div class="tm-desk-rows">
+                        <div><i></i><span>Operations workflow</span><em class="ok">Done</em></div>
+                        <div><i></i><span>Integrate inventory</span><em class="prog">Active</em></div>
+                        <div><em></em><span>User roles</span><em class="wait">Wait</em></div>
+                        <div><em></em><span>Testing &amp; QA</span><em class="wait">Wait</em></div>
+                      </div>
+                      <div class="tm-desk-side">
+                        <small>Progress</small>
+                        <b>64%</b>
+                        <div class="tm-desk-bar"><i></i></div>
+                        <small class="mt">Assignee: Neha</small>
+                      </div>
+                    </div>
+                    <div class="tm-desk-foot">
+                      <div><small>Completion</small><b>62%</b></div>
+                      <div class="tm-desk-mini">
+                        <i style="height:36%"></i><i style="height:54%"></i><i style="height:70%"></i><i style="height:92%"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div class="signal-svc-body">
+              <h3>{service.title}</h3>
+              <p>{service.detail}</p>
+              <span class="signal-svc-link">{service.cta} <span aria-hidden="true">↗</span></span>
+            </div>
           </a>
         ))}
       </div>
-      <p class="signal-more">Explore <a href="/services#backend">backend development</a>, <a href="/services#qa">QA and testing</a>, <a href="/services#ai">AI integration</a>, and <a href="/services#consulting">technology consulting</a>.</p>
-      <p class="signal-more">Planning a project? Read our guides to <a href="/blog/web-app-vs-mobile-app">choosing between a web or mobile app</a> and <a href="/blog/website-redesign-seo-accessibility">protecting search visibility during a website redesign</a>.</p>
+
+      <div class="signal-sec-strip">
+        {secondaryServices.map(({ label, href, icon }) => (
+          <a href={href} class="signal-sec-item">
+            <span class="signal-sec-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon}></svg>
+            </span>
+            <span>{label}</span>
+            <span class="signal-sec-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
     </section>
 
+    <!-- 3. SELECTED WORK (3 Equal Uncropped Cards) -->
     {selectedWork.length > 0 && (
       <section class="signal-work" aria-labelledby="signal-work-title">
         <div class="signal-wrap">
           <div class="signal-section-head" data-signal-reveal>
-            <div><p class="signal-kicker">Selected work</p><h2 id="signal-work-title">Ideas out in the world.</h2></div>
-            <a class="signal-link" href="/work">Browse all projects <span aria-hidden="true">↗</span></a>
+            <div>
+              <p class="signal-kicker">Selected work</p>
+              <h2 id="signal-work-title">Software in the real world.</h2>
+              <p class="signal-section-sub">A showcase of digital products we've designed, built, and scaled for real users.</p>
+            </div>
+            <a class="signal-link" href="/work">View all projects <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="signal-projects">
+
+          <div class="signal-projects-3">
             {selectedWork.map((project) => (
-              <article class:list={['signal-project', 'signal-project-' + project.slug]} data-signal-card>
-                <a href={project.href || '/work/' + project.slug}>
+              <article class="signal-project-card" data-signal-card>
+                <a href={project.href || '/work/' + project.slug} data-signal-tilt>
                   <div class="signal-project-media" data-signal-project>
-                    <img src={project.image} alt="" loading="lazy" decoding="async" width="800" height="560" />
+                    <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="800" height="400" />
                   </div>
                   <div class="signal-project-copy">
-                    <p class="signal-kicker">{project.category} project</p>
-                    <h3>{project.title} <span aria-hidden="true">↗</span></h3>
+                    <div class="signal-project-title-row">
+                      <h3>{project.title}</h3>
+                      <span class="signal-showcase-divider" aria-hidden="true">|</span>
+                      <span class="signal-project-cat">{shortTaglines[project.slug] || `${project.category} project`}</span>
+                    </div>
                     <p>{project.description}</p>
+                    <span class="signal-svc-link">View case study <span aria-hidden="true">→</span></span>
                   </div>
                 </a>
               </article>
@@ -183,50 +356,106 @@ const motes = Array.from({ length: 23 }, (_, index) => ({
       </section>
     )}
 
+    <!-- 4. HOW WE WORK (Dark Emerald Vertical Timeline) -->
     <section class="signal-chapter" aria-labelledby="signal-chapter-title">
-      <div class="signal-wrap signal-chapter-grid">
-        <div class="signal-chapter-art" data-signal-orbit aria-hidden="true">
-          <svg viewBox="0 0 520 520" data-signal-orbit-layer>
-            <g data-signal-rings>
-              {Array.from({ length: 17 }, (_, index) => (
-                <ellipse cx="260" cy="260" rx={112 + index * 5.5} ry={49 + index * 4.3} transform={'rotate(' + index * 12 + ' 260 260)'} />
-              ))}
-            </g>
-            <g data-signal-satellites>
-              <circle cx="453" cy="260" r="4" fill="#a7a3ff" />
-              <circle cx="91" cy="260" r="3" fill="#eda777" />
-            </g>
-          </svg>
-          <div class="signal-chapter-logo"><img src="/icon.png" width="88" height="88" alt="" loading="lazy" /></div>
-        </div>
-        <div class="signal-chapter-copy">
-          <div data-signal-reveal><p class="signal-kicker">How we work</p><h2 id="signal-chapter-title">Give the work<br />room to evolve.</h2></div>
-          <ol>
-            {chapters.map(({ title, detail }, index) => (
-              <li data-signal-step>
-                <details name="signal-process" open={index === 0}>
-                  <summary><span aria-hidden="true">0{index + 1}</span><strong>{title}</strong></summary>
-                  <p>{detail}</p>
-                </details>
-              </li>
+      <div class="signal-wrap">
+        <div class="signal-chapter-grid">
+          <div class="signal-chapter-copy" data-signal-reveal>
+            <p class="signal-kicker">How we work</p>
+            <h2 id="signal-chapter-title">A clear path from<br />idea to launch.</h2>
+            <p class="signal-chapter-sub">Know what is being built, when it will be delivered and what comes next.</p>
+            <a href="/contact" class="signal-chapter-btn">Discuss your project <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="signal-timeline" data-signal-timeline>
+            <div class="signal-timeline-line" aria-hidden="true"></div>
+            {processSteps.map((step, index) => (
+              <button
+                type="button"
+                class="signal-tstep"
+                data-signal-tstep={index}
+                data-active={index === 1 ? '' : undefined}
+              >
+                <span class="signal-tstep-dot" aria-hidden="true"></span>
+                <span class="signal-tstep-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={step.icon}></svg>
+                </span>
+                <span class="signal-tstep-num">{step.num}</span>
+                <span class="signal-tstep-text">
+                  <strong>{step.title}</strong>
+                  <small>{step.detail}</small>
+                </span>
+              </button>
             ))}
-          </ol>
+          </div>
+        </div>
+
+        <div class="signal-trust-strip">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+            <span>Clear milestones</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5M21 12a9 9 0 01-15 6.7L3 16M3 21v-5h5"/></svg>
+            <span>Regular updates</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span>Documented handover</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="signal-contact signal-wrap" aria-labelledby="signal-contact-title">
-      <div class="signal-contact-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div data-signal-reveal>
-        <p class="signal-kicker">Partner with TechMigos</p>
-        <h2 id="signal-contact-title">What would you<br />like to architect?</h2>
-        <p>Tell us about your technical roadmap, infrastructure scaling challenges, or the next-generation digital product you want to engineer.</p>
-        <a class="signal-cta" href="/contact">Schedule an Architecture Session <span aria-hidden="true">↗</span></a>
+    <!-- 5. LET'S BUILD SOMETHING USEFUL (Compact 2-Col + Real Lead Form) -->
+    <section class="signal-contact-band" aria-labelledby="signal-contact-title">
+      <div class="signal-wrap signal-contact-split">
+        <div class="signal-contact-copy" data-signal-reveal>
+          <h2 id="signal-contact-title">Let's build<br />something useful.</h2>
+          <p>Tell us what you want to build, improve or launch. We'll discuss the scope and next steps.</p>
+          <div class="signal-hero-actions signal-contact-actions">
+            <a class="signal-cta" href="/contact" data-signal-magnetic>Start a Project <span aria-hidden="true">↗</span></a>
+            <a class="signal-email-link" href="mailto:info@techmigos.com">Email us</a>
+          </div>
+        </div>
+
+        <form id="home-contact-form" class="signal-form-card" novalidate>
+          <h3>Tell us about your project</h3>
+          <input type="text" name="company_website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="signal-form-row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" required placeholder="Your full name" autocomplete="name" />
+            </label>
+            <label>
+              <span>Work email</span>
+              <input type="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+            </label>
+          </div>
+          <label>
+            <span>What do you need?</span>
+            <select name="service">
+              <option value="">Select an option</option>
+              <option value="web">Web development</option>
+              <option value="mobile">Mobile app</option>
+              <option value="desktop">Desktop software</option>
+              <option value="qa">QA &amp; testing</option>
+              <option value="backend">Backend &amp; APIs</option>
+              <option value="ai">AI integration</option>
+              <option value="consulting">Technology consulting</option>
+            </select>
+            <small>e.g. Web development, mobile app, desktop software, QA &amp; testing, etc.</small>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="3" required placeholder="Tell us about your idea, goals, or requirements..."></textarea>
+          </label>
+          <button type="submit" id="home-contact-submit" class="signal-form-submit">Request a consultation</button>
+          <p id="home-contact-status" class="signal-form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
-    <div class="signal-preferences signal-wrap">
-      <button type="button" data-signal-motion aria-pressed="false" hidden>Reduce homepage motion <span aria-hidden="true">✓</span></button>
-    </div>
+
   </div>
 </BaseLayout>
 

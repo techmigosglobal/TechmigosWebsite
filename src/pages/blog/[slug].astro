@@ -2,10 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
-function entrySlug(entry: { id: string }) {
-  return entry.id;
-}
-
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
@@ -16,6 +12,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2);
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const relatedPosts = allPosts
@@ -23,32 +20,19 @@ const relatedPosts = allPosts
   .map((candidate) => {
     const sharedTags = candidate.data.tags.filter((tag: string) => post.data.tags.includes(tag)).length;
     const sameCategoryBonus = candidate.data.category === post.data.category ? 3 : 0;
-    const score = sharedTags * 2 + sameCategoryBonus;
-    return { candidate, score };
+    return { candidate, score: sharedTags * 2 + sameCategoryBonus };
   })
   .filter((item) => item.score > 0)
-  .sort((a, b) => {
-    if (b.score !== a.score) return b.score - a.score;
-    return b.candidate.data.pubDate.valueOf() - a.candidate.data.pubDate.valueOf();
-  })
-  .slice(0, 3)
+  .sort((a, b) => b.score - a.score || b.candidate.data.pubDate.valueOf() - a.candidate.data.pubDate.valueOf())
+  .slice(0, 2)
   .map((item) => item.candidate);
-
-const explicitlyRelatedPosts = (post.data.relatedSlugs || [])
-  .map((slug: string) => allPosts.find((candidate) => candidate.id === slug))
-  .filter(Boolean)
-  .slice(0, 3);
 
 const fallbackPosts = allPosts
   .filter((candidate) => candidate.id !== post.id)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+  .slice(0, 2);
 
-const finalRelatedPosts = explicitlyRelatedPosts.length > 0
-  ? explicitlyRelatedPosts
-  : relatedPosts.length > 0
-    ? relatedPosts
-    : fallbackPosts;
+const finalRelatedPosts = relatedPosts.length > 0 ? relatedPosts : fallbackPosts;
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -57,23 +41,14 @@ const articleSchema = {
   description: post.data.seoDescription || post.data.description,
   datePublished: post.data.pubDate.toISOString(),
   dateModified: (post.data.updatedDate || post.data.pubDate).toISOString(),
-  author: {
-    '@type': 'Person',
-    name: post.data.author,
-  },
+  author: { '@type': 'Person', name: post.data.author },
   publisher: {
     '@type': 'Organization',
     name: 'TechMigos',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://www.techmigos.com/icon.png',
-    },
+    logo: { '@type': 'ImageObject', url: 'https://www.techmigos.com/icon.png' },
   },
   image: post.data.heroImage || 'https://www.techmigos.com/og-image.png',
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': Astro.url.href,
-  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': Astro.url.href },
   keywords: [...post.data.tags, ...(post.data.keywords || [])].join(', '),
   articleSection: post.data.category,
 };
@@ -94,227 +69,231 @@ const faqSchema = post.data.faq?.length
 <BaseLayout
   title={post.data.seoTitle || post.data.title}
   description={post.data.seoDescription || post.data.description}
-  ogImage={post.data.heroImage}
+  ogImage={post.data.heroImage || '/images/og/blog.png'}
   ogType="article"
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   {faqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
-  <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-primary-600 z-50" style="width: 0%"></div>
+  <!-- ARTICLE HEADER -->
+  <section class="art-hero">
+    <div class="container-custom art-wrap">
+      <nav class="art-crumb" aria-label="Breadcrumb">
+        <a href="/blog">Blog</a>
+        <span>/</span>
+        <span>{post.data.category}</span>
+      </nav>
+      <h1>{post.data.title}</h1>
+      <p class="art-lead">{post.data.seoDescription || post.data.description}</p>
 
-  <section class="pt-32 pb-12 bg-gray-50">
-    <div class="container-custom">
-      <div class="max-w-3xl mx-auto">
-        <nav class="mb-8" aria-label="Breadcrumb">
-          <ol class="flex items-center space-x-2 text-sm text-gray-500">
-            <li><a href="/" class="hover:text-primary-600 transition-colors">Home</a></li>
-            <li>/</li>
-            <li><a href="/blog" class="hover:text-primary-600 transition-colors">Blog</a></li>
-            <li>/</li>
-            <li class="text-gray-900 truncate max-w-[220px]">{post.data.title}</li>
-          </ol>
-        </nav>
-
-        <div class="flex flex-wrap gap-2 mb-4">
-          <span class="px-3 py-1 bg-primary-50 text-primary-600 rounded-full text-sm font-semibold">
-            {post.data.category}
-          </span>
-          {post.data.tags?.map((tag: string) => (
-            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm">
-              {tag}
-            </span>
-          ))}
+      <div class="art-meta-bar">
+        <div class="art-author">
+          <img src="/icon.png" width="32" height="32" alt="TechMigos" />
+          <span><strong>{post.data.author}</strong> · {post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · {post.data.readTime || 6} min read</span>
         </div>
-
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-          {post.data.title}
-        </h1>
-
-        <div class="flex items-center text-gray-500 text-sm flex-wrap gap-y-2">
-          <img
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face"
-            alt={post.data.author}
-            class="w-10 h-10 rounded-full mr-3"
-            loading="eager"
-            width="40"
-            height="40"
-          />
-          <span class="font-medium text-gray-900">{post.data.author}</span>
-          <span class="mx-2">•</span>
-          <span>{post.data.pubDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-          <span class="mx-2">•</span>
-          <span>{post.data.readTime || 6} min read</span>
+        <div class="art-actions">
+          <a
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="art-pill"
+          >
+            Share
+          </a>
+          <button type="button" id="copy-link" class="art-pill">Copy link</button>
         </div>
       </div>
+
+      {post.data.heroImage && (
+        <div class="art-cover">
+          <img src={post.data.heroImage} alt={post.data.title} loading="eager" decoding="async" />
+        </div>
+      )}
     </div>
   </section>
 
-  {post.data.heroImage && (
-    <section class="pb-12 bg-gray-50">
-      <div class="container-custom">
-        <div class="max-w-4xl mx-auto">
-          <img
-            src={post.data.heroImage}
-            alt={post.data.title}
-            class="w-full rounded-2xl shadow-xl"
-            loading="eager"
-            width="1200"
-            height="600"
-          />
-        </div>
-      </div>
-    </section>
-  )}
+  <!-- BODY + STICKY TOC -->
+  <section class="art-body-wrap">
+    <div class="container-custom art-wrap">
+      <div class:list={['art-layout', { 'has-toc': tocHeadings.length > 0 }]}>
+        {tocHeadings.length > 0 && (
+          <aside class="art-toc" aria-label="Table of Contents">
+            <strong>Table of Contents</strong>
+            <nav>
+              {tocHeadings.map((h, i) => (
+                <a href={`#${h.slug}`} class:list={[{ active: i === 0 }]} data-toc-link={h.slug}>
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </aside>
+        )}
 
-  <section class="section-padding bg-white">
-    <div class="container-custom">
-      <div class="lg:grid lg:grid-cols-12 gap-12">
-        <aside class="lg:col-span-3 hidden lg:block">
-          <div class="sticky top-24 space-y-6">
-            <div>
-              <h4 class="font-semibold text-gray-900 mb-4">On this page</h4>
-              <nav class="space-y-2" id="toc">
-                {headings.map((heading: { depth: number; slug: string; text: string }) => (
-                  <a
-                    href={`#${heading.slug}`}
-                    class={`block text-sm transition-colors hover:text-primary-600 ${
-                      heading.depth === 3 ? 'pl-4' : ''
-                    } text-gray-500`}
-                  >
-                    {heading.text}
-                  </a>
-                ))}
-              </nav>
-            </div>
+        <article class="art-prose">
+          <Content />
 
-            <div class="p-4 border border-gray-200 rounded-xl bg-gray-50">
-              <h5 class="font-semibold text-gray-900 mb-2">Reading goal</h5>
-              <p class="text-sm text-gray-600 mb-2">Finish this article and apply one idea today.</p>
-              <p class="text-xs text-gray-500">Tip: save one code snippet and one career note before you leave.</p>
-            </div>
-          </div>
-        </aside>
-
-        <article class="lg:col-span-9 max-w-3xl">
-          <div class="prose prose-lg prose-gray prose-headings:text-gray-900 prose-a:text-primary-600 prose-a:no-underline hover:prose-a:underline prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:text-primary-600 prose-pre:bg-gray-900 prose-pre:text-gray-100">
-            <Content />
-          </div>
-
-          <div class="mt-12 pt-8 border-t border-gray-200">
-            <h4 class="font-semibold text-gray-900 mb-4">Share this article</h4>
-            <div class="flex flex-wrap gap-3">
-              <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(Astro.url.href)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
-              >
-                Share on X
-              </a>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
-              >
-                Share on LinkedIn
-              </a>
-              <button
-                id="copy-link"
-                class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
-              >
-                Copy Link
-              </button>
-            </div>
-          </div>
-
-          <div class="mt-12 p-8 bg-gray-50 rounded-2xl">
-            <div class="flex items-start gap-4">
-              <img
-                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face"
-                alt={post.data.author}
-                class="w-16 h-16 rounded-full"
-                loading="lazy"
-                width="64"
-                height="64"
-              />
+          <div class="art-cta">
+            <div class="art-cta-left">
+              <span class="art-cta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+              </span>
               <div>
-                <h4 class="font-semibold text-gray-900">{post.data.author}</h4>
-                <p class="text-gray-500 text-sm mb-2">{post.data.authorRole || 'Software Engineer & Mentor'}</p>
-                <p class="text-gray-600 text-sm">{post.data.authorBio || 'Ravali writes practical engineering guides for students and developers, combining hands-on project stories, career lessons, and trend-focused technical research.'}</p>
+                <strong>Planning a project?</strong>
+                <span>Get clear guidance on scope, approach and timeline for your business.</span>
               </div>
             </div>
+            <a href="/contact" class="art-cta-btn">Discuss your project requirements →</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section-padding bg-gray-50">
-    <div class="container-custom">
-      <div class="flex items-center justify-between mb-8 flex-wrap gap-2">
-        <h2 class="text-2xl font-bold text-gray-900">Related Articles</h2>
-        <a href="/blog" class="text-primary-600 text-sm font-semibold hover:text-primary-700">View all posts</a>
-        <a href="/services" class="text-primary-600 text-sm font-semibold hover:text-primary-700">Our services</a>
+  <!-- RELATED ARTICLES -->
+  {finalRelatedPosts.length > 0 && (
+    <section class="art-related">
+      <div class="container-custom art-wrap">
+        <h2>Related Articles</h2>
+        <div class="art-rel-grid">
+          {finalRelatedPosts.map((rel) => (
+            <a href={`/blog/${rel.id}`} class="art-rel-card">
+              <div class="art-rel-media">
+                <img src={rel.data.heroImage || '/images/og/blog.png'} alt={rel.data.title} loading="lazy" decoding="async" />
+              </div>
+              <div class="art-rel-foot">
+                <strong>{rel.data.title}</strong>
+                <span aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {finalRelatedPosts.map((related) => (
-          <a href={`/blog/${entrySlug(related)}`} class="block bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow">
-            <img
-              src={related.data.heroImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=360&fit=crop'}
-              alt={related.data.title}
-              class="w-full h-40 object-cover"
-              loading="lazy"
-              width="600"
-              height="360"
-            />
-            <div class="p-5">
-              <p class="text-xs font-semibold text-primary-600 mb-2">{related.data.category}</p>
-              <h3 class="font-bold text-gray-900 leading-snug mb-2">{related.data.title}</h3>
-              <p class="text-sm text-gray-500 line-clamp-2">{related.data.seoDescription || related.data.description}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 </BaseLayout>
 
+<style>
+  .art-wrap { max-width: 66rem; }
+  .art-hero {
+    padding: clamp(5.2rem, 6.4vw, 6rem) 0 1.8rem;
+    background: radial-gradient(ellipse at 95% 15%, rgba(16, 185, 129, 0.14), transparent 55%), #f2fbf7;
+  }
+  .art-crumb { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; color: #436b60; margin-bottom: 0.8rem; }
+  .art-crumb a { color: #059669; }
+  .art-hero h1 {
+    margin: 0; font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 800;
+    letter-spacing: -0.035em; line-height: 1.08; color: #0f2e26; max-width: 24ch;
+  }
+  .art-lead { margin: 0.75rem 0 0; font-size: 1.04rem; line-height: 1.55; color: #436b60; max-width: 58ch; }
+  .art-meta-bar {
+    margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 0.8rem;
+  }
+  .art-author { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #436b60; }
+  .art-author img { border-radius: 999px; border: 1px solid #cbece0; background: #fff; padding: 2px; }
+  .art-author strong { color: #0f2e26; }
+  .art-actions { display: flex; gap: 0.5rem; }
+  .art-pill {
+    padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid #cbece0;
+    background: #ffffff; color: #0f2e26; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .art-pill:hover { border-color: #059669; color: #059669; }
+  .art-cover {
+    margin-top: 1.4rem; aspect-ratio: 16 / 9; border-radius: 1.15rem; overflow: hidden;
+    border: 1px solid #cbece0; background: #e6f7ef;
+    box-shadow: 0 22px 46px -30px rgba(15, 46, 38, 0.28);
+  }
+  .art-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .art-body-wrap { padding: clamp(2rem, 3.6vw, 3rem) 0; background: #ffffff; }
+  .art-layout { display: grid; gap: 2.2rem; align-items: start; }
+  .art-layout.has-toc { grid-template-columns: 14rem minmax(0, 1fr); }
+  .art-toc { position: sticky; top: 5.5rem; padding: 1rem; border-radius: 0.9rem; background: #f2fbf7; border: 1px solid #d5f0e5; }
+  .art-toc strong { display: block; font-size: 0.8rem; font-weight: 800; color: #0f2e26; margin-bottom: 0.65rem; }
+  .art-toc nav { display: grid; gap: 0.25rem; }
+  .art-toc a {
+    font-size: 0.8rem; line-height: 1.38; color: #436b60; padding: 0.35rem 0.6rem;
+    border-left: 2px solid transparent; border-radius: 0 0.45rem 0.45rem 0;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .art-toc a:hover, .art-toc a.active { color: #047857; background: #dff5eb; border-left-color: #059669; font-weight: 700; }
+
+  .art-prose { color: #1c3a32; font-size: 1rem; line-height: 1.72; min-width: 0; }
+  .art-prose :global(h2) { margin: 2rem 0 0.65rem; font-size: 1.5rem; font-weight: 800; color: #0f2e26; letter-spacing: -0.02em; scroll-margin-top: 6rem; }
+  .art-prose :global(h3) { margin: 1.5rem 0 0.5rem; font-size: 1.18rem; font-weight: 800; color: #0f2e26; }
+  .art-prose :global(p) { margin: 0 0 1rem; color: #365950; }
+  .art-prose :global(ul), .art-prose :global(ol) { margin: 0 0 1rem; padding-left: 1.3rem; color: #365950; }
+  .art-prose :global(li) { margin-bottom: 0.35rem; }
+  .art-prose :global(a) { color: #059669; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .art-prose :global(table) { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.9rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid #d5f0e5; }
+  .art-prose :global(th) { background: #e3f6ee; color: #0f2e26; text-align: left; padding: 0.65rem 0.85rem; font-weight: 800; }
+  .art-prose :global(td) { padding: 0.6rem 0.85rem; border-top: 1px solid #e1f4ec; color: #365950; }
+  .art-prose :global(blockquote) { margin: 1.2rem 0; padding: 0.9rem 1.1rem; border-left: 3px solid #059669; background: #f2fbf7; border-radius: 0 0.65rem 0.65rem 0; }
+
+  .art-cta {
+    margin-top: 2.2rem; padding: 1.2rem 1.35rem; border-radius: 1rem;
+    background: #e3f6ee; border: 1px solid #c3e8d9;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .art-cta-left { display: flex; align-items: center; gap: 0.85rem; }
+  .art-cta-icon { width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; background: #ffffff; color: #059669; display: grid; place-items: center; flex-shrink: 0; }
+  .art-cta-icon svg { width: 1.35rem; height: 1.35rem; }
+  .art-cta-left strong { display: block; font-size: 1rem; font-weight: 800; color: #0f2e26; }
+  .art-cta-left span { display: block; font-size: 0.84rem; color: #436b60; }
+  .art-cta-btn {
+    padding: 0.65rem 1.25rem; border-radius: 999px; background: #059669; color: #ffffff;
+    font-size: 0.84rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .art-cta-btn:hover { background: #047857; }
+
+  .art-related { padding: clamp(2rem, 3.4vw, 2.8rem) 0; background: #f2fbf7; border-top: 1px solid #d5f0e5; }
+  .art-related h2 { margin: 0 0 1.2rem; font-size: 1.45rem; font-weight: 800; color: #0f2e26; }
+  .art-rel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  .art-rel-card {
+    background: #ffffff; border: 1px solid #d5f0e5; border-radius: 1rem; overflow: hidden;
+    display: flex; flex-direction: column; transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .art-rel-card:hover { border-color: #10b981; transform: translateY(-2px); }
+  .art-rel-media { aspect-ratio: 16 / 9; background: #eaf7f1; overflow: hidden; }
+  .art-rel-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .art-rel-foot { padding: 0.9rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .art-rel-foot strong { font-size: 0.96rem; font-weight: 800; color: #0f2e26; line-height: 1.3; }
+  .art-rel-foot span { color: #059669; font-weight: 800; }
+
+  @media (max-width: 860px) {
+    .art-layout.has-toc { grid-template-columns: 1fr; }
+    .art-toc { position: static; }
+  }
+  @media (max-width: 600px) {
+    .art-rel-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
 <script>
-  const initPost = () => {
-  window.addEventListener('scroll', () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-    const progressBar = document.getElementById('progress-bar');
-    if (progressBar) {
-      progressBar.style.width = `${progress}%`;
-    }
-  });
-
-  const copyBtn = document.getElementById('copy-link');
-  copyBtn?.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(window.location.href);
-    if (copyBtn) {
-      const originalText = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => {
-        copyBtn.textContent = originalText;
-      }, 2000);
-    }
-  });
-
-  document.querySelectorAll('#toc a').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const href = link.getAttribute('href') || '';
-      const targetId = href.startsWith('#') ? href.slice(1) : '';
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+  function initArticle() {
+    const copyBtn = document.getElementById('copy-link');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 1800);
+      } catch {
+        copyBtn.textContent = 'Copy failed';
       }
     });
-  });
-  };
-  initPost();
-  document.addEventListener('astro:page-load', initPost);
+
+    const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    const headings = tocLinks.map((a) => document.getElementById(a.dataset.tocLink || '')).filter(Boolean) as HTMLElement[];
+    if (!headings.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries.find((e) => e.isIntersecting);
+      if (!visible) return;
+      tocLinks.forEach((a) => a.classList.toggle('active', a.dataset.tocLink === visible.target.id));
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    headings.forEach((h) => obs.observe(h));
+  }
+
+  initArticle();
+  document.addEventListener('astro:page-load', initArticle);
 </script>

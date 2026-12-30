@@ -2,7 +2,7 @@
 title: "Build vs Buy Software: A Practical Decision Framework"
 seoTitle: "Build vs Buy Software: A Practical Decision Framework"
 seoDescription: "Use a simple build-versus-buy framework to decide which business capabilities deserve custom software and which should use an existing tool."
-heroImage: "/images/portfolio/workora/screenshots/screen-07.webp"
+heroImage: "/images/blog/build-vs-buy-software.webp"
 pubDate: 2026-11-03
 updatedDate: 2026-11-03
 author: "TechMigos team"

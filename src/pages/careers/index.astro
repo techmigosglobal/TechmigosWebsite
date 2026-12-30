@@ -28,7 +28,7 @@ const departments = ['All', ...new Set(allJobs.map(job => job.data.department))]
 >
   <!-- HERO -->
   <section class="pt-36 pb-20 relative overflow-hidden">
-    <div class="absolute inset-0" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0e7490 100%)"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, #0F2E26 0%, #0F2E26 50%, #0e7490 100%)"></div>
     <div class="absolute inset-0 dot-pattern opacity-10"></div>
     <!-- Floating orbs -->
     <div class="absolute top-20 left-10 w-64 h-64 bg-primary-500 rounded-full blur-3xl opacity-10 animate-blob"></div>
@@ -46,7 +46,7 @@ const departments = ['All', ...new Set(allJobs.map(job => job.data.department))]
           Build the Future.
         </span>
       </h1>
-      <p class="reveal stagger-2 text-xl text-indigo-200 max-w-2xl mx-auto mb-10">
+      <p class="reveal stagger-2 text-xl text-emerald-200 max-w-2xl mx-auto mb-10">
         Help businesses plan, build, and improve websites, mobile apps, and desktop software.
       </p>
       <a href="#open-positions" class="btn-primary inline-flex">View open positions</a>
@@ -156,12 +156,12 @@ const departments = ['All', ...new Set(allJobs.map(job => job.data.department))]
 
   <!-- CTA -->
   <section class="py-24 sm:py-32 bg-slate-900 text-white relative overflow-hidden">
-    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-teal-600/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl pointer-events-none"></div>
     <div class="absolute inset-0 grid-pattern opacity-10 pointer-events-none"></div>
 
     <div class="container-custom relative z-10 text-center max-w-4xl mx-auto reveal">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-6">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/20 text-teal-400 text-xs font-bold uppercase tracking-wider mb-6">
         Open Applications
       </span>
       <h2 class="text-4xl sm:text-5xl font-black tracking-tight leading-tight mb-6">
@@ -170,7 +170,7 @@ const departments = ['All', ...new Set(allJobs.map(job => job.data.department))]
       <p class="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
         We're always looking for exceptional engineers, architects, and product builders. Tell us about your superpower and how you want to contribute.
       </p>
-      <a href={`mailto:${careersEmail}`} class="btn-primary text-base px-9 py-4 rounded-xl shine-hover shadow-xl shadow-blue-500/30 inline-flex items-center gap-2">
+      <a href={`mailto:${careersEmail}`} class="btn-primary text-base px-9 py-4 rounded-xl shine-hover shadow-xl shadow-teal-500/30 inline-flex items-center gap-2">
         Send General Application <span>→</span>
       </a>
     </div>
@@ -182,7 +182,7 @@ const departments = ['All', ...new Set(allJobs.map(job => job.data.department))]
 
   .dept-filter { @apply text-gray-600 bg-white border border-gray-200 hover:border-primary-300 hover:text-primary-600; }
   .dept-filter[aria-pressed="true"] {
-    background: linear-gradient(135deg, #4F46E5, #06B6D4);
+    background: linear-gradient(135deg, #059669, #14B8A6);
     @apply text-white border-transparent shadow-md;
   }
 </style>

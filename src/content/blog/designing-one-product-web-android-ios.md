@@ -2,7 +2,7 @@
 title: "Designing One Product for Web, Android and iOS"
 seoTitle: "Designing One Product for Web, Android and iOS"
 seoDescription: "Learn how to share product thinking across web, Android and iOS while respecting the interaction patterns that make each platform useful."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-01.webp"
+heroImage: "/images/blog/designing-one-product-web-android-ios.webp"
 pubDate: 2026-11-01
 updatedDate: 2026-11-01
 author: "TechMigos team"
