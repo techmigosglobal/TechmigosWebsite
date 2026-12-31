@@ -186,12 +186,13 @@ const bestFit: Record<string, string> = {
         <div class="max-w-3xl">
           <span class="section-eyebrow">What we build</span>
           <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 mb-5 leading-tight tracking-tight">
-            Software development services
+            What can we build together?
           </h1>
           <p class="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-[47ch]">
-            Build a website, app, or desktop tool. Bring us in to test a release, improve your backend, or work through a technical decision.
+            Web, mobile and desktop software for the people who use it every day. Bring us an idea, a workflow, or a product that needs a better next version.
           </p>
         </div>
+        <div class="service-hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <nav class="service-chooser" aria-label="Choose a starting point">
           <p>What are you working on?</p>
           <a href="#web">Building a new product <span aria-hidden="true">↘</span></a>
@@ -235,7 +236,8 @@ const bestFit: Record<string, string> = {
               </div>
             </div>
 
-            <div class="grid lg:grid-cols-5 gap-7 lg:gap-12">
+            <div class="grid lg:grid-cols-7 gap-7 lg:gap-10 items-start">
+              <div class={`service-visual service-visual-${service.id} lg:col-span-2`} aria-hidden="true"><span></span><span></span><span></span></div>
               <!-- Description -->
               <div class="lg:col-span-3 space-y-4 reveal-left">
                 {service.description.map(para => (
@@ -363,19 +365,42 @@ const bestFit: Record<string, string> = {
 
 <style>
   .service-hero { background: radial-gradient(ellipse at 92% 20%, rgba(16, 185, 129, 0.16) 0, transparent 58%), #f2fbf7; }
-  .service-chooser { background: rgba(255, 255, 255, 0.88); border: 1px solid #cbece0; border-radius: 1rem; padding: 1rem 1.15rem; }
+  .service-hero-art { position: relative; grid-column: 2; grid-row: 1; min-height: 11rem; margin: -1rem 0 -1rem auto; width: min(18rem, 100%); transform: rotate(-8deg); }
+  .service-hero-art::before { content: ''; position: absolute; inset: 1.3rem 2rem; border: 1px solid rgba(5,150,105,.35); border-radius: 50%; transform: rotateX(67deg) rotateZ(-24deg); box-shadow: 0 0 36px rgba(16,185,129,.2); }
+  .service-hero-art span { position: absolute; display: block; border-radius: 1.5rem; box-shadow: 0 18px 32px rgba(15,46,38,.18), inset 0 1px rgba(255,255,255,.8); }
+  .service-hero-art span:nth-child(1) { width: 7rem; height: 7rem; left: 4.5rem; top: 2rem; background: linear-gradient(145deg,#0f2e26,#059669 58%,#b5f5de); transform: rotate(24deg) skewY(-8deg); }
+  .service-hero-art span:nth-child(2) { width: 4rem; height: 4rem; left: 1.5rem; top: 5.5rem; background: #a7f3d0; transform: rotate(-18deg); }
+  .service-hero-art span:nth-child(3) { width: 2rem; height: 2rem; right: 1.5rem; top: 1.5rem; background: #f59e0b; border-radius: 50%; }
+  .service-hero-art span:nth-child(4) { width: .7rem; height: .7rem; right: 3rem; bottom: 1rem; background: #ec4899; border-radius: 50%; }
+  .service-chooser { grid-column: 2; grid-row: 2; background: rgba(255, 255, 255, 0.88); border: 1px solid #cbece0; border-radius: 1rem; padding: 1rem 1.15rem; }
   .service-chooser p { margin-bottom: .35rem; color: #059669; font-size: .85rem; font-weight: 750; }
   .service-chooser a { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 2.75rem; padding-block: .5rem; border-top: 1px solid #dcf3ea; color: #0f2e26; font-weight: 650; }
   .service-chooser a:hover { color: #059669; }
   .service-nav { scrollbar-width: thin; scrollbar-color: #6ee7b7 transparent; }
   .service-nav a[aria-current="location"] { color: #047857; background: #d1fae5; }
   .service-detail { min-width: 0; border-bottom: 1px solid #cbece0; padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .service-visual { min-height: 13rem; position: relative; overflow: hidden; border-radius: 1.5rem; background: linear-gradient(145deg,#eafff7,#f7fffc); border: 1px solid #cbece0; box-shadow: 0 20px 42px -30px rgba(15,46,38,.4); }
+  .service-visual::before, .service-visual::after { content: ''; position: absolute; display: block; }
+  .service-visual::before { width: 8rem; height: 8rem; left: 50%; top: 50%; border-radius: 1.5rem; transform: translate(-50%,-50%) rotate(-14deg); background: linear-gradient(145deg,#0f2e26,#10b981 60%,#b5f5de); box-shadow: 18px 20px 34px rgba(15,46,38,.2), inset 2px 2px 0 rgba(255,255,255,.32); }
+  .service-visual::after { width: 3.5rem; height: 3.5rem; left: 16%; top: 16%; border: 1px solid rgba(5,150,105,.42); border-radius: 50%; transform: rotateX(68deg) rotateZ(-24deg); }
+  .service-visual span { position: absolute; z-index: 1; display: block; width: .7rem; height: .7rem; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 .35rem rgba(245,158,11,.12); }
+  .service-visual span:nth-child(1) { right: 18%; top: 18%; }
+  .service-visual span:nth-child(2) { left: 18%; bottom: 18%; background: #ec4899; }
+  .service-visual span:nth-child(3) { right: 28%; bottom: 15%; width: .45rem; height: .45rem; background: #14b8a6; }
+  .service-visual-mobile::before { border-radius: 1.2rem; transform: translate(-50%,-50%) rotate(8deg); width: 5rem; height: 9rem; }
+  .service-visual-desktop::before { width: 10rem; height: 6.5rem; border-radius: .8rem; transform: translate(-50%,-50%) rotate(-6deg); }
+  .service-visual-qa::before { border-radius: 50%; background: linear-gradient(145deg,#f472b6,#be185d); }
+  .service-visual-backend::before { border-radius: .8rem; transform: translate(-50%,-50%) rotate(45deg); }
+  .service-visual-ai::before { border-radius: 50% 50% 42% 58%; background: linear-gradient(145deg,#0f2e26,#14b8a6); }
+  .service-visual-consulting::before { background: linear-gradient(145deg,#f59e0b,#fb923c); }
   .service-detail:last-child { padding-bottom: 0; border-bottom: 0; }
   .service-faq summary { cursor: pointer; list-style: none; }
   .service-faq summary::-webkit-details-marker { display: none; }
   .service-faq[open] .faq-icon { transform: rotate(180deg); }
   :is(.service-chooser a, .service-faq summary):focus-visible { outline: 2px solid #059669; outline-offset: 3px; }
   .service-nav a:focus-visible { outline: 2px solid #059669; outline-offset: -2px; }
+  @media (max-width: 1023px) { .service-hero-art { margin: 0 auto; } .service-visual { min-height: 10rem; } }
+  @media (max-width: 767px) { .service-hero-art, .service-chooser { grid-column: 1; grid-row: auto; } .service-hero-art { min-height: 9rem; } .service-visual { order: -1; } }
 </style>
 
 <script>

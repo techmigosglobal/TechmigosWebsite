@@ -63,9 +63,11 @@ const isLinkActive = (href: string) => {
       <!-- Actions & Menu -->
       <div class="flex items-center gap-2 sm:gap-3 ml-auto lg:ml-0">
         <a href="/contact" class="hidden lg:inline-flex btn-primary text-sm px-5 py-2.5 shine-hover font-semibold tracking-wide shadow-md shadow-primary-600/20">
-          Get a Free Quote
+          <span class="navbar-cta-default">Get a Free Quote</span>
+          <span class="navbar-cta-home" aria-hidden="true">Contact ↗</span>
         </a>
         <a href="/login" aria-label="Log in to TechMigos Finance" title="Finance login" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 text-slate-700 hover:text-primary-600 hover:bg-primary-50/70 hover:border-primary-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+          <span class="navbar-login-label" aria-hidden="true">Login</span>
           <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 5h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5M3 12h12m-4-4 4 4-4 4" />
           </svg>
@@ -122,6 +124,13 @@ const isLinkActive = (href: string) => {
 </header>
 
 <style>
+  .navbar-cta-home { display: none; }
+  .navbar-login-label { display: none; }
+  body:has(.signal-home) #navbar .navbar-cta-default { display: none; }
+  body:has(.signal-home) #navbar .navbar-cta-home { display: inline; }
+  body:has(.signal-home) #navbar a[title="Finance login"] { width: auto; border: 0; border-radius: 0; padding-inline: .6rem; font-size: .875rem; font-weight: 650; }
+  body:has(.signal-home) #navbar .navbar-login-label { display: inline; }
+  body:has(.signal-home) #navbar a[title="Finance login"] svg { display: none; }
   /* Hamburger → X animation */
   #mobile-menu-btn.open .hamburger-line:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
