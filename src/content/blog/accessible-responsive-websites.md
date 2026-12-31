@@ -2,7 +2,7 @@
 title: "How We Plan Accessible, Responsive Websites"
 seoTitle: "How to Plan Accessible, Responsive Websites"
 seoDescription: "A practical approach to planning websites that work across screen sizes, input methods and assistive technologies from the first design pass."
-heroImage: "/images/blog/accessible-responsive-websites-v2.webp"
+heroImage: "/images/blog/accessible-responsive-websites-nb.webp"
 pubDate: 2026-11-02
 updatedDate: 2026-11-02
 author: "TechMigos team"

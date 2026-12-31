@@ -2,7 +2,7 @@
 title: "How to Choose a Software Development Company in Hyderabad"
 seoTitle: "How to Choose a Software Development Company in Hyderabad"
 seoDescription: "Use this practical checklist to evaluate Hyderabad software development companies for websites, mobile apps and business software."
-heroImage: "/images/blog/choose-software-development-company-hyderabad-v2.webp"
+heroImage: "/images/blog/choose-software-development-company-hyderabad-nb.webp"
 pubDate: 2026-11-07
 updatedDate: 2026-11-07
 author: "TechMigos team"

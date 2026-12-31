@@ -2,7 +2,7 @@
 title: "E-commerce Website Features That Increase Conversions"
 seoTitle: "E-commerce Website Features That Increase Conversions"
 seoDescription: "Prioritise ecommerce website features that reduce buying friction, improve trust and help teams operate orders after checkout."
-heroImage: "/images/blog/ecommerce-website-features-v2.webp"
+heroImage: "/images/blog/ecommerce-website-features-nb.webp"
 pubDate: 2026-11-05
 updatedDate: 2026-11-05
 author: "TechMigos team"
