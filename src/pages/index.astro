@@ -6,9 +6,10 @@ import { loadSiteContent } from '../lib/siteContent';
 import '../styles/signal-garden.css';
 
 const { projects } = await loadSiteContent();
-const selectedWork = ['focus-today', 'notiva', 'spendscanr'].flatMap((slug) =>
+const selectedWork = ['arishville', 'weevcrafts', 'focus-today', 'notiva', 'spendscanr'].flatMap((slug) =>
   projects.filter((project) => project.slug === slug)
 );
+const showcaseGridWork = selectedWork.slice(0, 3);
 
 const phases = [
   { label: 'Start', lines: ['Give your next', 'idea room to grow.'], copy: 'Define the smallest release that makes the idea useful.' },
@@ -23,6 +24,8 @@ const quickBar = [
 ];
 
 const shortTaglines: Record<string, string> = {
+  'arishville': 'School Management Platform',
+  'weevcrafts': 'Multi-vendor E-commerce Platform',
   'focus-today': 'Daily focus & planning app',
   'notiva': 'Voice notes & transcription',
   'spendscanr': 'Smart expense tracking',
@@ -333,7 +336,7 @@ const processSteps = [
           </div>
 
           <div class="signal-projects-3">
-            {selectedWork.map((project) => (
+            {showcaseGridWork.map((project) => (
               <article class="signal-project-card" data-signal-card>
                 <a href={project.href || '/work/' + project.slug} data-signal-tilt>
                   <div class="signal-project-media" data-signal-project>

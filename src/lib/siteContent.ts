@@ -222,8 +222,10 @@ const DEFAULT_CONTENT: SiteContent = {
 
 const DATA_FILE = process.env.SITE_CONTENT_PATH ?? path.join(process.cwd(), 'data', 'site-content.json');
 const FEATURED_PROJECT_ORDER = new Map([
-  ['focus-today', 0],
-  ['focusflow', 1],
+  ['arishville', 0],
+  ['weevcrafts', 1],
+  ['focus-today', 2],
+  ['focusflow', 3],
 ]);
 
 function cleanString(value: unknown) {

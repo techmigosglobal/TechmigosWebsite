@@ -193,14 +193,14 @@ body:has(.signal-home) #cursor-ring { display: none; }
 }
 .signal-stage-brand { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.84rem; font-weight: 800; color: var(--signal-ink); }
 .signal-stage-brand img { border-radius: 0.4rem; }
-.signal-showcase-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.signal-showcase-tabs { display: flex; flex-wrap: wrap; gap: 0.2rem; }
 .signal-showcase-tabs button {
-  padding: 0.26rem 0.68rem;
+  padding: 0.24rem 0.56rem;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--signal-copy);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;

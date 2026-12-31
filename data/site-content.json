@@ -45,6 +45,71 @@
   ],
   "projects": [
     {
+      "slug": "arishville",
+      "title": "Arishville",
+      "category": "Mobile",
+      "emoji": "🏫",
+      "tags": [
+        "Flutter",
+        "School Management",
+        "Android",
+        "Role-based Access"
+      ],
+      "image": "/images/portfolio/arishville/cover-arishville.webp",
+      "description": "Arishville School App is a powerful, secure, and user-friendly school management platform designed to connect students, parents, teachers, and school administrators through a single digital ecosystem.",
+      "result": "Complete School Ecosystem",
+      "overview": "Arishville School App simplifies everyday school operations, improves communication, enhances academic tracking, and helps institutions manage their educational processes efficiently across Principals, Teachers, and Parents.",
+      "challenge": "Schools needed one unified mobile platform combining attendance, timetables, lesson planners, school feed highlights, fee tracking, and role-based access without complex menus.",
+      "solution": "We built a clean, role-aware mobile platform with dedicated Principal/Admin, Teacher, and Parent experiences, daily highlights, notifications, and centralized module navigation.",
+      "results": [
+        {
+          "metric": "3 Roles",
+          "label": "Principal, Teacher & Parent"
+        },
+        {
+          "metric": "8+ Modules",
+          "label": "Attendance, Fees, Feed & More"
+        }
+      ],
+      "timeline": "End-to-end build",
+      "team": "TechMigos Product Team",
+      "services": "Mobile App Development",
+      "featured": true
+    },
+    {
+      "slug": "weevcrafts",
+      "title": "WeeVCrafts",
+      "category": "Web",
+      "emoji": "🛍️",
+      "tags": [
+        "Multi-vendor",
+        "E-commerce",
+        "Web",
+        "Payments"
+      ],
+      "image": "/images/portfolio/weevcrafts/cover-weevcrafts.webp",
+      "description": "A curated digital marketplace connecting India's independent artisans and handmade product sellers with customers, offering seamless product discovery, shopping, payments, and seller management.",
+      "result": "Live Multi-vendor Marketplace",
+      "overview": "WeeVCrafts is a curated multi-vendor e-commerce platform built to help India's independent artisans and handmade product sellers reach customers nationwide.",
+      "challenge": "Independent makers needed a unified, trustworthy storefront with effortless product discovery, PIN-code delivery checks, wishlist/cart flows, and easy seller management.",
+      "solution": "We built a responsive marketplace featuring category browsing, maker profiles, wishlist and cart management, online payments, and structured seller dashboards.",
+      "results": [
+        {
+          "metric": "Multi-vendor",
+          "label": "Artisan Marketplace"
+        },
+        {
+          "metric": "Live",
+          "label": "weevcrafts.com"
+        }
+      ],
+      "timeline": "End-to-end build",
+      "team": "TechMigos Product Team",
+      "services": "E-commerce & Web Development",
+      "featured": true,
+      "href": "https://weevcrafts.com/"
+    },
+    {
       "slug": "focus-today",
       "title": "Focus Today",
       "category": "Mobile",
