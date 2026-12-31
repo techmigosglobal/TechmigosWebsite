@@ -224,8 +224,9 @@ const DATA_FILE = process.env.SITE_CONTENT_PATH ?? path.join(process.cwd(), 'dat
 const FEATURED_PROJECT_ORDER = new Map([
   ['arishville', 0],
   ['weevcrafts', 1],
-  ['focus-today', 2],
-  ['focusflow', 3],
+  ['aerotrace-1553', 2],
+  ['focus-today', 3],
+  ['focusflow', 4],
 ]);
 
 function cleanString(value: unknown) {

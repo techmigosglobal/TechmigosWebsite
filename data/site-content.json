@@ -110,6 +110,40 @@
       "href": "https://weevcrafts.com/"
     },
     {
+      "slug": "aerotrace-1553",
+      "title": "AeroTrace 1553",
+      "category": "Desktop",
+      "emoji": "🛰️",
+      "tags": [
+        "C++",
+        "Qt 6",
+        "MIL-STD-1553B",
+        "DDC Hardware",
+        "Real-time Data Processing",
+        "Data Visualization"
+      ],
+      "image": "/images/portfolio/aerotrace-1553/cover-aerotrace.webp",
+      "description": "A specialized desktop engineering application for real-time MIL-STD-1553 bus monitoring, data acquisition, signal decoding, and visualization.",
+      "result": "Dual-Channel Desktop Workspace",
+      "overview": "AeroTrace 1553 is a specialized desktop engineering application built with C++ and Qt 6 for real-time MIL-STD-1553 bus monitoring, data acquisition, signal decoding, and visualization. It provides an integrated, receive-only workspace for aerospace system testing, diagnostics, and engineering analysis with support for hardware connectivity and offline simulation.",
+      "challenge": "Aerospace testing workflows required a fast, reliable receive-only desktop environment capable of decoding raw hexadecimal bus traffic into readable engineering values across dual channels without dropping records.",
+      "solution": "We engineered a modular C++ / Qt 6 application featuring configurable ICD signal mappings, synchronized scientific plotting, real-time dual-channel recording, offline simulation mode, recording recovery, and structured CSV exports.",
+      "results": [
+        {
+          "metric": "Dual-Channel",
+          "label": "Real-Time Bus Monitoring"
+        },
+        {
+          "metric": "C++ / Qt 6",
+          "label": "Hardware & Offline Simulation"
+        }
+      ],
+      "timeline": "End-to-end build",
+      "team": "TechMigos Engineering Team",
+      "services": "Aerospace & Embedded Systems · Desktop Application",
+      "featured": true
+    },
+    {
       "slug": "focus-today",
       "title": "Focus Today",
       "category": "Mobile",

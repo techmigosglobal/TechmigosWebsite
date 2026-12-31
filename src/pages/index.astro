@@ -6,7 +6,7 @@ import { loadSiteContent } from '../lib/siteContent';
 import '../styles/signal-garden.css';
 
 const { projects } = await loadSiteContent();
-const selectedWork = ['arishville', 'weevcrafts', 'focus-today', 'notiva', 'spendscanr'].flatMap((slug) =>
+const selectedWork = ['arishville', 'weevcrafts', 'aerotrace-1553', 'focus-today', 'notiva', 'spendscanr'].flatMap((slug) =>
   projects.filter((project) => project.slug === slug)
 );
 const showcaseGridWork = selectedWork.slice(0, 3);
@@ -26,6 +26,7 @@ const quickBar = [
 const shortTaglines: Record<string, string> = {
   'arishville': 'School Management Platform',
   'weevcrafts': 'Multi-vendor E-commerce Platform',
+  'aerotrace-1553': 'Aerospace Data Monitoring & Analysis',
   'focus-today': 'Daily focus & planning app',
   'notiva': 'Voice notes & transcription',
   'spendscanr': 'Smart expense tracking',
