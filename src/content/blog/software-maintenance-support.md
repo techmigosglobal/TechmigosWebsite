@@ -2,7 +2,7 @@
 title: "Software Maintenance and Support: What Businesses Should Plan For"
 seoTitle: "Software Maintenance and Support Planning"
 seoDescription: "Plan software maintenance around security, dependencies, monitoring, backups, user support and the product decisions that follow launch."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-12.webp"
+heroImage: "/images/blog/software-maintenance-support-v2.webp"
 pubDate: 2026-10-21
 updatedDate: 2026-10-21
 author: "TechMigos team"

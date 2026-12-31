@@ -2,7 +2,7 @@
 title: "Desktop App UX Patterns for Windows, macOS and Linux"
 seoTitle: "Desktop App UX Patterns for Windows, macOS and Linux"
 seoDescription: "Design calm, efficient desktop software with platform-aware navigation, keyboard shortcuts, files, updates, offline states and recovery."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-10.webp"
+heroImage: "/images/blog/desktop-app-ux-patterns-v2.webp"
 pubDate: 2026-10-23
 updatedDate: 2026-10-23
 author: "TechMigos team"

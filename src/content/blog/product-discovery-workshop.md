@@ -2,7 +2,7 @@
 title: "What Happens in a Product Discovery Workshop?"
 seoTitle: "What Happens in a Product Discovery Workshop?"
 seoDescription: "See how a focused product discovery workshop turns business goals, user evidence and technical constraints into a clear first release."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-07.webp"
+heroImage: "/images/blog/product-discovery-workshop-v2.webp"
 pubDate: 2026-10-26
 updatedDate: 2026-10-26
 author: "TechMigos team"

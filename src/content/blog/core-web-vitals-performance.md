@@ -2,7 +2,7 @@
 title: "Core Web Vitals and Performance Budgets for Modern Websites"
 seoTitle: "Core Web Vitals: A Practical Performance Budget"
 seoDescription: "Set practical performance budgets for LCP, INP and CLS, then connect them to images, JavaScript, fonts and release checks."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-06.webp"
+heroImage: "/images/blog/core-web-vitals-performance-v2.webp"
 pubDate: 2026-10-27
 updatedDate: 2026-10-27
 author: "TechMigos team"

@@ -2,7 +2,7 @@
 title: "A Practical Backend Architecture for Growing Products"
 seoTitle: "A Practical Backend Architecture for Growing Products"
 seoDescription: "Plan a backend that can evolve with a product using clear domain boundaries, secure access, observable jobs and deliberate data ownership."
-heroImage: "/images/blog/backend-architecture-growing-products.webp"
+heroImage: "/images/blog/backend-architecture-growing-products-v2.webp"
 pubDate: 2026-10-31
 updatedDate: 2026-10-31
 author: "TechMigos team"

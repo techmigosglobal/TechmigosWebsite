@@ -2,7 +2,7 @@
 title: "From Idea to Launch: The Product Development Process Explained"
 seoTitle: "From Idea to Launch: The Product Development Process"
 seoDescription: "Understand a practical product development process from discovery and design through engineering, QA, launch and continuous improvement."
-heroImage: "/images/portfolio/notiva/screenshots/screen-01.webp"
+heroImage: "/images/blog/product-development-process-v2.webp"
 pubDate: 2026-10-20
 updatedDate: 2026-10-20
 author: "TechMigos team"

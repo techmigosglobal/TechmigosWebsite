@@ -2,7 +2,7 @@
 title: "Android and iOS App Launch Checklist"
 seoTitle: "Android and iOS App Launch Checklist"
 seoDescription: "Prepare an Android and iOS app launch with a practical checklist for store assets, permissions, QA, analytics, support and rollback."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-09.webp"
+heroImage: "/images/blog/android-ios-app-launch-checklist-v2.webp"
 pubDate: 2026-10-24
 updatedDate: 2026-10-24
 author: "TechMigos team"

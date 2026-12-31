@@ -2,7 +2,7 @@
 title: "UX Research Methods for Small Product Teams"
 seoTitle: "UX Research Methods for Small Product Teams"
 seoDescription: "Use lightweight UX research methods such as interviews, usability tests and workflow observation without slowing a small product team down."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-08.webp"
+heroImage: "/images/blog/ux-research-small-teams-v2.webp"
 pubDate: 2026-10-25
 updatedDate: 2026-10-25
 author: "TechMigos team"

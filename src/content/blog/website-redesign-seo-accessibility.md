@@ -2,7 +2,7 @@
 title: "Website Redesign Checklist for SEO and Accessibility"
 seoTitle: "Website Redesign Checklist for SEO and Accessibility"
 seoDescription: "Use this website redesign checklist to protect search visibility while improving content structure, accessibility, performance and conversion."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-11.webp"
+heroImage: "/images/blog/website-redesign-seo-accessibility-v2.webp"
 pubDate: 2026-10-22
 updatedDate: 2026-10-22
 author: "TechMigos team"

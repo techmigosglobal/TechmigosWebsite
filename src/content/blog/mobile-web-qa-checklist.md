@@ -2,7 +2,7 @@
 title: "The Mobile and Web App QA Testing Checklist"
 seoTitle: "Mobile and Web App QA Testing Checklist"
 seoDescription: "Use this practical QA checklist for web and mobile releases, covering workflows, devices, accessibility, performance, security and recovery."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-03.webp"
+heroImage: "/images/blog/mobile-web-qa-checklist-v2.webp"
 pubDate: 2026-10-30
 updatedDate: 2026-10-30
 author: "TechMigos team"

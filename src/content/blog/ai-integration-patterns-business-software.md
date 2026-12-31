@@ -2,7 +2,7 @@
 title: "Practical AI Integration Patterns for Business Software"
 seoTitle: "Practical AI Integration Patterns for Business Software"
 seoDescription: "Explore useful, reviewable AI patterns for business software, including extraction, assistance, search, classification and human approval."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-05.webp"
+heroImage: "/images/blog/ai-integration-patterns-business-software-v2.webp"
 pubDate: 2026-10-28
 updatedDate: 2026-10-28
 author: "TechMigos team"

@@ -2,7 +2,7 @@
 title: "Firebase vs Supabase for Business Applications"
 seoTitle: "Firebase vs Supabase for Business Applications"
 seoDescription: "Compare Firebase and Supabase by data model, authentication, realtime needs, hosting, operations and team constraints before choosing a backend."
-heroImage: "/images/portfolio/focusflow/screenshots/screen-04.webp"
+heroImage: "/images/blog/firebase-vs-supabase-business-apps-v2.webp"
 pubDate: 2026-10-29
 updatedDate: 2026-10-29
 author: "TechMigos team"

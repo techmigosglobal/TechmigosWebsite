@@ -2,7 +2,7 @@
 title: "How Much Does Website Development Cost in India?"
 seoTitle: "Website Development Cost in India: A Practical Guide"
 seoDescription: "Understand the real factors behind website development cost in India, from landing pages and ecommerce to custom web applications."
-heroImage: "/images/blog/website-development-cost-india.webp"
+heroImage: "/images/blog/website-development-cost-india-v2.webp"
 pubDate: 2026-11-09
 updatedDate: 2026-11-09
 author: "TechMigos team"
