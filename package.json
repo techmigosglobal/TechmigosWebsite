@@ -33,7 +33,12 @@
     "release:github": "./scripts/release-github.sh",
     "backend:export": "node scripts/backend/export-backend.mjs",
     "backend:storage": "node scripts/backend/export-storage.mjs",
-    "backend:update-ref": "node scripts/backend/update-frontend-ref.mjs"
+    "backend:update-ref": "node scripts/backend/update-frontend-ref.mjs",
+    "mail:install": "pnpm --dir mail install --frozen-lockfile",
+    "mail:test": "pnpm --dir mail test",
+    "mail:test:web": "pnpm --dir mail run test:web",
+    "mail:test:worker": "pnpm --dir mail run test:worker",
+    "mail:build": "pnpm --dir mail run build"
   },
   "dependencies": {
     "@vercel/speed-insights": "2.0.0",
@@ -41,7 +46,8 @@
     "firebase": "12.19.0",
     "gsap": "^3.13.0",
     "qrcode": "1.5.4",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "three": "0.172.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",

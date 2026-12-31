@@ -14,7 +14,10 @@ const bannedPatterns = [
   'school-desk',
 ];
 
-const ignoredDirs = new Set(['.git', 'node_modules', 'dist', '.astro', '.kilo', '.tmp-npm-cache', 'exports', 'reports']);
+// The inbox is a separately packaged application inside this monorepo. Its
+// Worker API and tests intentionally contain routes that are private to mail,
+// so website-only forbidden-reference checks must not inspect that package.
+const ignoredDirs = new Set(['.git', 'node_modules', 'dist', 'mail', '.astro', '.kilo', '.tmp-npm-cache', 'exports', 'reports']);
 const textExts = new Set([
   '.astro',
   '.css',

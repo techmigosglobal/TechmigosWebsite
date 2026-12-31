@@ -1,0 +1,35 @@
+name: TechMigos Mail CI
+
+on:
+  push:
+    paths:
+      - 'mail/**'
+      - '.github/workflows/mail-ci.yml'
+  pull_request:
+    paths:
+      - 'mail/**'
+      - '.github/workflows/mail-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: mail/pnpm-lock.yaml
+      - run: corepack enable
+      - run: pnpm --dir mail install --frozen-lockfile
+      - run: pnpm --dir mail run test:web
+      - run: pnpm --dir mail run test:worker
+      - run: pnpm --dir mail run build

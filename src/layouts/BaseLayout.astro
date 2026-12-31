@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
+import PublicRuntime from '../components/PublicRuntime.astro';
 import Footer from '../components/Footer.astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { ClientRouter } from 'astro:transitions';
@@ -27,6 +28,9 @@ const {
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://www.techmigos.com';
 const canonicalPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+const isHomepage = canonicalPath === '/';
+// Impact uses its own value attribute for verification.
+const impactVerification = { name: 'impact-site-verification', value: '3f14c4f6-43d0-44e8-85e8-8cd0845c441a' };
 const canonicalURL = new URL(canonicalPath, siteOrigin);
 const absoluteOgImage = new URL(ogImage, siteOrigin).toString();
 const pageTitle = title === 'Home'
@@ -129,7 +133,7 @@ const structuredData = {
   <head>
     <script is:inline>document.documentElement.classList.add('js');</script>
     <ClientRouter />
-    <meta name='impact-site-verification' value='3f14c4f6-43d0-44e8-85e8-8cd0845c441a' />
+    <meta {...impactVerification} />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
@@ -169,18 +173,18 @@ const structuredData = {
     <!-- Theme Color -->
     <meta name="theme-color" content="#059669" />
 
-    <!-- Performance: preconnect to key origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="preconnect" href="https://firestore.googleapis.com" />
-    <link rel="preconnect" href="https://firebasestorage.googleapis.com" />
+    {/* The homepage uses system fonts and loads its form runtime on demand. */}
+    {!isHomepage && <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      <link rel="preconnect" href="https://firestore.googleapis.com" />
+      <link rel="preconnect" href="https://firebasestorage.googleapis.com" />
+    </>}
 
     <!-- JSON-LD makes the page, organization, and navigation legible to search engines. -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <script>
-      import '../scripts/public-runtime.js';
-    </script>
+    {!isHomepage && <PublicRuntime />}
   </head>
   <body class="bg-[#f2fbf7] text-[#0f2e26]">
     <!-- Skip to main content link for accessibility -->
@@ -203,7 +207,15 @@ const structuredData = {
     <SpeedInsights />
 
     <script>
+      declare global {
+        interface Window {
+          __techmigosCursor?: boolean;
+          __techmigosProgress?: boolean;
+        }
+      }
+      export {};
       const initGlobalEffects = () => {
+      if (document.querySelector('.studio-home')) return;
       // ============================================
       // CUSTOM CURSOR
       // ============================================
